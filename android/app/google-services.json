@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "875040439549",
+    "project_id": "constructify-d998f",
+    "storage_bucket": "constructify-d998f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:875040439549:android:3c167ea20bcdbb86e89294",
+        "android_client_info": {
+          "package_name": "com.example.const"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB0aFmwMD_Uu6WMMowjOK4lyrskMiDnz5c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
