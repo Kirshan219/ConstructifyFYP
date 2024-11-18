@@ -25,13 +25,8 @@ app.post('/login', async (req, res, next) => {
         if(!user){
             res.status(200).json({status:false,message:"no user found"});
         } else{
-            const isMatch = await user.comparePassword(pass);
-            if(isMatch == false){
-                res.status(200).json({status:false,message:"invalid password"});
-            } else{
-                await usermodel.findByIdAndUpdate(user._id, { $set: { deviceid: deviceid } });
-                res.status(200).json({status:true,token:user,message:"login in sucessfully"});
-            }
+            await usermodel.findByIdAndUpdate(user._id, { $set: { deviceid: deviceid } });
+            res.status(200).json({status:true,token:user,message:"login in sucessfully"});
         }
     } catch (e){
         console.log(e)
