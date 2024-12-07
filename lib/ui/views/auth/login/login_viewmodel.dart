@@ -58,10 +58,14 @@ class LoginViewModel extends BaseViewModel {
             hideprogress(context);
 
             if (cat == 'seller') {
-              _navigationService.clearStackAndShow(Routes.sellerView);
-              _navigationService.replaceWithTransition(const SellerView(),
-                  routeName: Routes.sellerView,
-                  transitionStyle: Transition.rightToLeft);
+              if (value['status'] == "false") {
+                show_snackbar(context, "Not approved by admin");
+              } else {
+                _navigationService.clearStackAndShow(Routes.sellerView);
+                _navigationService.replaceWithTransition(const SellerView(),
+                    routeName: Routes.sellerView,
+                    transitionStyle: Transition.rightToLeft);
+              }
             } else {
               _navigationService.clearStackAndShow(Routes.userView);
               _navigationService.replaceWithTransition(const UserView(),

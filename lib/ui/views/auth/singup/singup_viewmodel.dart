@@ -65,12 +65,23 @@ class SingupViewModel extends BaseViewModel {
         await userCredential.user!.sendEmailVerification();
 
         String url = await CloudinaryHelper.uploadFileToCloudinary(image);
-        await ApiHelper.registration(
-            name.text, number.text, email.text, pass.text, cat, url, context);
-
-        hideprogress(context);
-        cleardata();
-        showd(context);
+        var result = _firebase.messaging.getToken().then((value) {
+          return ApiHelper.registration(
+              name.text,
+              number.text,
+              email.text,
+              pass.text,
+              cat,
+              url,
+              value.toString(),
+              cat == "seller" ? "false" : "true",
+              context);
+        });
+        result.then((val) {
+          hideprogress(context);
+          cleardata();
+          showd(context);
+        });
       } on FirebaseAuthException catch (e) {
         hideprogress(context);
         if (e.code == 'weak-password') {

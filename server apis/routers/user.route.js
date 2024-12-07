@@ -3,10 +3,10 @@ const usermodel = require('../model/user.modal');
 
 app.post('/register', async (req, res, next) => {
     try{
-        const {number,name,img,email,pass,cat} = req.body;
+        const {number,name,img,email,pass,cat,deviceid,status} = req.body;
         const user = await usermodel.findOne({email});
         if(!user){
-            const creteuser = new usermodel({number,name,img,email,pass,cat});
+            const creteuser = new usermodel({number,name,img,email,pass,cat,deviceid,status});
             await creteuser.save();
             res.json({status:true,message:"User registered Sucessfully"});
         } else{
@@ -31,6 +31,27 @@ app.post('/login', async (req, res, next) => {
     } catch (e){
         console.log(e)
         res.json({status:false,message:"server error controller login"});
+    }
+});
+
+app.post('/allusers', async (req, res, next) => {
+    try{
+        const user = await usermodel.find();
+        res.status(200).json({data:user}); 
+    } catch (e){
+        console.log(e)
+        res.json({status:false,message:"server error controller register"});
+    }
+});
+
+app.post('/updatestatus', async (req, res, next) => {
+    try{
+        const {id,status} = req.body;
+        const user = await usermodel.findByIdAndUpdate(id,{$set:{status:status}});
+        res.status(200).json({status:true}); 
+    } catch (e){
+        console.log(e)
+        res.json({status:false,message:"server error controller register"});
     }
 });
 

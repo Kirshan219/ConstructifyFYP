@@ -12,5 +12,7 @@ class UserViewModel extends BaseViewModel {
   TextEditingController search = TextEditingController();
 
   Future<void> book(
-      BuildContext context, String number, String sverid, int price) async {}
+      BuildContext context, String number, String sverid, int price) async {
+
+  }
 }

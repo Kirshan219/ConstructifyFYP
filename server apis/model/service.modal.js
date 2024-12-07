@@ -16,6 +16,9 @@ const serviceSchema = new Schema({
     price:{
         type:String,
     },
+    status:{
+        type:String,
+    },
 });
 
 const serviceModel = db.model('serviceSchema',serviceSchema);

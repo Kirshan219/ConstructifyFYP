@@ -29,6 +29,13 @@ const userSchema = new Schema({
         type:String,
         require:true
     },
+    deviceid:{
+        type:String,
+        require:true
+    },
+    status:{
+        type:String,
+    },
 });
 
 userSchema.pre("save",async function(){

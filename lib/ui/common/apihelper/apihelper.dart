@@ -9,6 +9,8 @@ import '../customwidget/snakbar_helper.dart';
 const url = 'http://10.0.2.2:3000/';
 const registrationlink = "${url}register";
 const loginlink = "${url}login";
+const updatestatuslink = "${url}updatestatus";
+const alluserslink = "${url}allusers";
 
 // services
 const registerservicelink = "${url}registerservice";
@@ -17,10 +19,11 @@ const updatedgrapherlink = "${url}updatedservice";
 const deleteservicelink = "${url}deleteservice";
 const getoneservicelink = "${url}getoneservice";
 const getserviceslink = "${url}getservices";
+const changeservicestatuslink = "${url}changeservicestatus";
 
 class ApiHelper {
   static Future<bool> registration(String name, String number, String email,
-      String pass, String cat, String img, BuildContext context) async {
+      String pass, String cat, String img, String deviceid, String status, BuildContext context) async {
     try {
       var response = await http.post(Uri.parse(registrationlink),
           headers: {"Content-Type": "application/json"},
@@ -31,6 +34,8 @@ class ApiHelper {
             "email": email,
             "img": img,
             "pass": pass,
+            "deviceid": deviceid,
+            "status": status,
           }));
       var data = jsonDecode(utf8.decode(response.bodyBytes));
       show_snackbar(context, data['message']);
@@ -50,7 +55,6 @@ class ApiHelper {
           body:
               jsonEncode({"email": email, "pass": pass, "deviceid": deviceid}));
       var data = jsonDecode(utf8.decode(response.bodyBytes)) as Map;
-      hideprogress(context);
       if (data['status']) {
         return data['token'];
       } else {
@@ -61,6 +65,31 @@ class ApiHelper {
       hideprogress(context);
       show_snackbar(context, 'try again later');
       return {};
+    }
+  }
+
+  static Future<bool> updatestatus(String id, String status, BuildContext context) async {
+    try {
+      var response = await http.post(
+        Uri.parse(updatestatuslink),
+        headers: {"Content-Type": "application/json"},
+        body: jsonEncode({"id": id, "status": status}),
+      );
+      var data = jsonDecode(utf8.decode(response.bodyBytes)) as Map;
+      return data['status'];
+    } catch (e) {
+      return false;
+    }
+  }
+
+  static Future<List> allusers() async {
+    try {
+      var response = await http.post(Uri.parse(alluserslink),
+          headers: {"Content-Type": "application/json"});
+      var data = jsonDecode(utf8.decode(response.bodyBytes))['data'];
+      return data;
+    } catch (e) {
+      return [];
     }
   }
 
@@ -75,6 +104,7 @@ class ApiHelper {
             "title": title,
             "des": des,
             "price": price,
+            "status": "false"
           }));
       var data = jsonDecode(utf8.decode(response.bodyBytes));
       show_snackbar(context, data['message']);
@@ -123,7 +153,24 @@ class ApiHelper {
       return data['status'] as bool;
     } catch (e) {
       hideprogress(context);
-      show_snackbar(context, 'tryagainlater');
+      show_snackbar(context, 'try again later');
+      return false;
+    }
+  }
+
+  static Future<bool> changeservicestatus(String id, BuildContext context) async {
+    try {
+      var response = await http.post(Uri.parse(changeservicestatuslink),
+          headers: {"Content-Type": "application/json"},
+          body: jsonEncode({
+            "id": id,
+            "status": "true",
+          }));
+      var data = jsonDecode(utf8.decode(response.bodyBytes));
+      show_snackbar(context, data['sucess']);
+      return data['status'] as bool;
+    } catch (e) {
+      show_snackbar(context, 'try again later');
       return false;
     }
   }
@@ -140,7 +187,7 @@ class ApiHelper {
       return data['status'] as bool;
     } catch (e) {
       hideprogress(context);
-      show_snackbar(context, 'tryagainlater');
+      show_snackbar(context, 'try again later');
       return false;
     }
   }

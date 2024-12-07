@@ -54,12 +54,20 @@ class UserView extends StackedView<UserViewModel> {
                   itemCount: snapshot.data.length,
                   itemBuilder: (BuildContext context, int index) {
                     if (viewModel.search.text.isEmpty) {
-                      return listdata(context, snapshot, index, viewModel);
+                      if (snapshot.data[index]['number']['status'] == "true") {
+                        return listdata(context, snapshot, index, viewModel);
+                      } else {
+                        return const SizedBox.shrink();
+                      }
                     } else {
                       if (snapshot.data[index]['number']['title']
                           .toLowerCase()
                           .contains(viewModel.search.text.toLowerCase())) {
-                        return listdata(context, snapshot, index, viewModel);
+                        if (snapshot.data[index]['number']['status'] == "true") {
+                          return listdata(context, snapshot, index, viewModel);
+                        } else {
+                          return const SizedBox.shrink();
+                        }
                       } else {
                         return const SizedBox.shrink();
                       }

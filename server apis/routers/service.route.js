@@ -4,8 +4,8 @@ const usermodel = require('../model/user.modal');
 
 app.post('/registerservice', async (req, res, next) => {
     try{
-        const {number,title,des,price} = req.body;
-        const creteuser = new servicemodel({number,title,des,price});
+        const {number,title,des,price,status} = req.body;
+        const creteuser = new servicemodel({number,title,des,price,status});
         await creteuser.save();
         res.json({status:true,message:"service registered Sucessfully"});
     } catch (e){
@@ -62,6 +62,18 @@ app.post('/updatedservice', async (req, res, next) => {
     } catch (e){
         console.log(e)
         res.json({data:[]});
+    }
+});
+
+app.post('/changeservicestatus', async (req, res, next) => {
+    try{
+        const {id,status} = req.body;
+        const user = await servicemodel.findByIdAndUpdate(id,
+            { $set: {status:status}});
+        res.status(200).json({status:true});       
+    } catch (e){
+        console.log(e)
+        res.json({status:false});
     }
 });
 
