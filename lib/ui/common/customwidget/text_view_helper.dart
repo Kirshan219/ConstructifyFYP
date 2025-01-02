@@ -23,8 +23,8 @@ class text_view_helper extends StatelessWidget {
       this.suffix,
       this.onchange,
       this.onsubmit,
-      this.formatter = const [],
-      this.isError = false});
+        this.validator,
+      this.formatter = const []});
   String hint;
   double? size;
   Color? hintcol, textcolor;
@@ -38,7 +38,7 @@ class text_view_helper extends StatelessWidget {
   final Function(String)? onsubmit;
   List<TextInputFormatter> formatter;
   Widget? prefix, suffix;
-  final bool isError;
+  final String? Function(String?)? validator;
 
   @override
   Widget build(BuildContext context) {
@@ -56,12 +56,10 @@ class text_view_helper extends StatelessWidget {
                 borderRadius: BorderRadius.circular(15),
                 borderSide: const BorderSide(width: 4),
               ),
-              errorBorder: isError // Show error border if isError is true
-                  ? OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(15),
-                      borderSide: const BorderSide(color: Colors.red, width: 4),
-                    )
-                  : null,
+              errorBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(15),
+                borderSide: const BorderSide(width: 4),
+              ),
               counterText: "",
               hintStyle: text_helper.customstyle(
                   hintcol, size, context, FontWeight.normal, null),
@@ -82,6 +80,7 @@ class text_view_helper extends StatelessWidget {
           onChanged: onchange != null ? (value) => onchange!(value) : null,
           style: text_helper.customstyle(
               textcolor, size, context, fontWeight, null),
+          validator: validator,
         ));
   }
 }

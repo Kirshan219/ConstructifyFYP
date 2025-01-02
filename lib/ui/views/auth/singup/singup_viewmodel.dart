@@ -71,7 +71,7 @@ class SingupViewModel extends BaseViewModel {
               number.text,
               email.text,
               pass.text,
-              cat,
+              cat == "Buyer" ? "user" : cat,
               url,
               value.toString(),
               cat == "seller" ? "false" : "true",

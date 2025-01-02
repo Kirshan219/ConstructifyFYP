@@ -42,7 +42,6 @@ class ApiHelper {
       return data['status'] as bool;
     } catch (e) {
       hideprogress(context);
-      show_snackbar(context, 'try again later');
       return false;
     }
   }
@@ -63,7 +62,6 @@ class ApiHelper {
       }
     } catch (e) {
       hideprogress(context);
-      show_snackbar(context, 'try again later');
       return {};
     }
   }
@@ -104,14 +102,13 @@ class ApiHelper {
             "title": title,
             "des": des,
             "price": price,
-            "status": "false"
+            "status": "true"
           }));
       var data = jsonDecode(utf8.decode(response.bodyBytes));
       show_snackbar(context, data['message']);
       return data['status'] as bool;
     } catch (e) {
       hideprogress(context);
-      show_snackbar(context, 'try again later');
       return false;
     }
   }
@@ -153,7 +150,6 @@ class ApiHelper {
       return data['status'] as bool;
     } catch (e) {
       hideprogress(context);
-      show_snackbar(context, 'try again later');
       return false;
     }
   }
@@ -170,7 +166,6 @@ class ApiHelper {
       show_snackbar(context, data['sucess']);
       return data['status'] as bool;
     } catch (e) {
-      show_snackbar(context, 'try again later');
       return false;
     }
   }
@@ -187,7 +182,6 @@ class ApiHelper {
       return data['status'] as bool;
     } catch (e) {
       hideprogress(context);
-      show_snackbar(context, 'try again later');
       return false;
     }
   }

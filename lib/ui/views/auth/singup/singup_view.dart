@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:stacked/stacked.dart';
@@ -91,7 +92,7 @@ class SingupView extends StackedView<SingupViewModel> {
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               cat(context, viewModel, "seller", "assets/seller.png"),
-              cat(context, viewModel, "user", "assets/user.png"),
+              cat(context, viewModel, "Buyer", "assets/user.png"),
             ],
           ).animate(delay: 1100.milliseconds).fade().moveY(begin: 50, end: 0),
           verticalSpaceTiny,
@@ -108,6 +109,7 @@ class SingupView extends StackedView<SingupViewModel> {
                   hint: "Enter your number",
                   textInputType: TextInputType.number,
                   maxlength: 11,
+                  formatter: [FilteringTextInputFormatter.digitsOnly],
                   prefix: const Icon(Iconsax.call),
                   controller: viewModel.number)
               .animate(delay: 1500.milliseconds)
