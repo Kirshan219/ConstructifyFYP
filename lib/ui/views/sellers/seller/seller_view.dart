@@ -79,6 +79,7 @@ class SellerView extends StackedView<SellerViewModel> {
         isScrollControlled: true,
         builder: (context) {
           return Addservice(
+            type: "s",
             data: data,
           );
         });
@@ -175,7 +176,7 @@ class SellerView extends StackedView<SellerViewModel> {
 
   Widget Tab1() {
     return Center(
-      child: text_helper(data: "Broad cast to be implemented"),
+      child: text_helper(data: "Booking has to be implemented"),
     );
   }
 

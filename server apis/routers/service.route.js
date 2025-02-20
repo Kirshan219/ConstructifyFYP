@@ -4,8 +4,8 @@ const usermodel = require('../model/user.modal');
 
 app.post('/registerservice', async (req, res, next) => {
     try{
-        const {number,title,des,price,status} = req.body;
-        const creteuser = new servicemodel({number,title,des,price,status});
+        const {number,title,des,price,status,type} = req.body;
+        const creteuser = new servicemodel({number,title,des,price,status,type});
         await creteuser.save();
         res.json({status:true,message:"service registered Sucessfully"});
     } catch (e){

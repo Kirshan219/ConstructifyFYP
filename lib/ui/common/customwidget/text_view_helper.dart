@@ -23,7 +23,7 @@ class text_view_helper extends StatelessWidget {
       this.suffix,
       this.onchange,
       this.onsubmit,
-        this.validator,
+      this.validator,
       this.formatter = const []});
   String hint;
   double? size;

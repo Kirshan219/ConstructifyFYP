@@ -14,7 +14,7 @@ class SellerViewModel extends BaseViewModel {
       icon: Icon(Iconsax.home),
     ),
     const Tab(
-      icon: Icon(Iconsax.send),
+      icon: Icon(Iconsax.menu),
     ),
   ];
 }

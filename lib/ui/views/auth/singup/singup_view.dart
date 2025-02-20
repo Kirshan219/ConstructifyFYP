@@ -93,6 +93,7 @@ class SingupView extends StackedView<SingupViewModel> {
             children: [
               cat(context, viewModel, "seller", "assets/seller.png"),
               cat(context, viewModel, "Buyer", "assets/user.png"),
+              cat(context, viewModel, "Shopkeeper", "assets/free.png"),
             ],
           ).animate(delay: 1100.milliseconds).fade().moveY(begin: 50, end: 0),
           verticalSpaceTiny,
@@ -162,46 +163,48 @@ class SingupView extends StackedView<SingupViewModel> {
 
   Widget cat(BuildContext context, SingupViewModel viewModel, String title,
       String img) {
-    return InkWell(
-      onTap: () {
-        viewModel.cat = title;
-        viewModel.notifyListeners();
-      },
-      child: Container(
-        padding: const EdgeInsets.all(10),
-        margin: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(
-                width: 3,
-                color: viewModel.cat == title
-                    ? Theme.of(context).primaryColor
-                    : getColorWithOpacity(
-                        Theme.of(context).primaryColorLight, 0.2)),
-            boxShadow: [
-              BoxShadow(
-                  offset: const Offset(3, 3),
-                  blurRadius: 2,
-                  spreadRadius: 1,
+    return Expanded(
+      child: InkWell(
+        onTap: () {
+          viewModel.cat = title;
+          viewModel.notifyListeners();
+        },
+        child: Container(
+          padding: const EdgeInsets.all(10),
+          margin: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(
+                  width: 3,
                   color: viewModel.cat == title
                       ? Theme.of(context).primaryColor
                       : getColorWithOpacity(
-                          Theme.of(context).primaryColorLight, 0.5))
+                          Theme.of(context).primaryColorLight, 0.2)),
+              boxShadow: [
+                BoxShadow(
+                    offset: const Offset(3, 3),
+                    blurRadius: 2,
+                    spreadRadius: 1,
+                    color: viewModel.cat == title
+                        ? Theme.of(context).primaryColor
+                        : getColorWithOpacity(
+                            Theme.of(context).primaryColorLight, 0.5))
+              ],
+              color: Theme.of(context).scaffoldBackgroundColor),
+          child: Column(
+            children: [
+              Image.asset(
+                img,
+                width: screenWidthCustom(context, 0.2),
+                height: screenWidthCustom(context, 0.2),
+              ),
+              verticalSpaceTiny,
+              text_helper(
+                data: title,
+                fontWeight: FontWeight.bold,
+              )
             ],
-            color: Theme.of(context).scaffoldBackgroundColor),
-        child: Column(
-          children: [
-            Image.asset(
-              img,
-              width: screenWidthCustom(context, 0.2),
-              height: screenWidthCustom(context, 0.2),
-            ),
-            verticalSpaceTiny,
-            text_helper(
-              data: title,
-              fontWeight: FontWeight.bold,
-            )
-          ],
+          ),
         ),
       ),
     );

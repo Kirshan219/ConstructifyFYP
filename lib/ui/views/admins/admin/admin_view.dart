@@ -124,14 +124,17 @@ class AdminView extends StackedView<AdminViewModel> {
                             Row(
                               children: [
                                 CachedNetworkImage(
-                                  imageUrl: snapshot.data[index]['user'][0]['img'],
-                                  imageBuilder: (context, imageProvider) => ClipRRect(
+                                  imageUrl: snapshot.data[index]['user'][0]
+                                      ['img'],
+                                  imageBuilder: (context, imageProvider) =>
+                                      ClipRRect(
                                     borderRadius: BorderRadius.circular(50),
                                     child: ClipRRect(
                                       borderRadius: BorderRadius.circular(10),
                                       child: Container(
                                         width: screenWidthCustom(context, 0.15),
-                                        height: screenWidthCustom(context, 0.15),
+                                        height:
+                                            screenWidthCustom(context, 0.15),
                                         decoration: BoxDecoration(
                                           image: DecorationImage(
                                             image: imageProvider,
@@ -141,8 +144,10 @@ class AdminView extends StackedView<AdminViewModel> {
                                       ),
                                     ),
                                   ),
-                                  placeholder: (context, url) => displaysimpleprogress(context),
-                                  errorWidget: (context, url, error) => const Icon(Icons.error),
+                                  placeholder: (context, url) =>
+                                      displaysimpleprogress(context),
+                                  errorWidget: (context, url, error) =>
+                                      const Icon(Icons.error),
                                 ),
                                 horizontalSpaceSmall,
                                 Column(
@@ -150,16 +155,19 @@ class AdminView extends StackedView<AdminViewModel> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     text_helper(
-                                      data: snapshot.data[index]['user'][0]['name'],
+                                      data: snapshot.data[index]['user'][0]
+                                          ['name'],
                                       size: fontSize14,
                                       fontWeight: FontWeight.bold,
                                     ),
                                     text_helper(
-                                      data: snapshot.data[index]['user'][0]['number'],
+                                      data: snapshot.data[index]['user'][0]
+                                          ['number'],
                                       size: fontSize10,
                                     ),
                                     text_helper(
-                                      data: snapshot.data[index]['user'][0]['email'],
+                                      data: snapshot.data[index]['user'][0]
+                                          ['email'],
                                       size: fontSize10,
                                     ),
                                   ],
@@ -184,7 +192,8 @@ class AdminView extends StackedView<AdminViewModel> {
                               textAlign: TextAlign.start,
                             ),
                             verticalSpaceTiny,
-                            rowtext(Iconsax.money5, snapshot.data[index]['number']['price']),
+                            rowtext(Iconsax.money5,
+                                snapshot.data[index]['number']['price']),
                             verticalSpaceMedium,
                             // button_helper(
                             //     onpress: () {
@@ -261,24 +270,24 @@ class AdminView extends StackedView<AdminViewModel> {
                                       borderRadius: BorderRadius.circular(100),
                                       child: CachedNetworkImage(
                                         imageUrl: snapshot.data[index]['img'],
-                                        imageBuilder: (context,
-                                            imageProvider) =>
-                                            Container(
-                                              width: screenWidthCustom(
-                                                  context, 0.12),
-                                              height:
+                                        imageBuilder:
+                                            (context, imageProvider) =>
+                                                Container(
+                                          width:
                                               screenWidthCustom(context, 0.12),
-                                              decoration: BoxDecoration(
-                                                image: DecorationImage(
-                                                  image: imageProvider,
-                                                  fit: BoxFit.cover,
-                                                ),
-                                              ),
+                                          height:
+                                              screenWidthCustom(context, 0.12),
+                                          decoration: BoxDecoration(
+                                            image: DecorationImage(
+                                              image: imageProvider,
+                                              fit: BoxFit.cover,
                                             ),
+                                          ),
+                                        ),
                                         placeholder: (context, url) =>
                                             displaysimpleprogress(context),
                                         errorWidget: (context, url, error) =>
-                                        const Icon(
+                                            const Icon(
                                           Icons.error,
                                         ),
                                       ),
@@ -286,7 +295,7 @@ class AdminView extends StackedView<AdminViewModel> {
                                     horizontalSpaceMedium,
                                     Column(
                                       crossAxisAlignment:
-                                      CrossAxisAlignment.start,
+                                          CrossAxisAlignment.start,
                                       children: [
                                         ro("name",
                                             snapshot.data[index]['name']),
@@ -300,14 +309,15 @@ class AdminView extends StackedView<AdminViewModel> {
                                 ),
                                 verticalSpaceSmall,
                                 button_helper(
-                                    onpress: () async =>
-                                    {
-                                      displayprogress(context),
-                                      await ApiHelper.updatestatus(
-                                          snapshot.data[index]["_id"], "true", context),
-                                      hideprogress(context),
-                                      Navigator.pop(context)
-                                    },
+                                    onpress: () async => {
+                                          displayprogress(context),
+                                          await ApiHelper.updatestatus(
+                                              snapshot.data[index]["_id"],
+                                              "true",
+                                              context),
+                                          hideprogress(context),
+                                          Navigator.pop(context)
+                                        },
                                     width: screenWidth(context),
                                     child: text_helper(
                                       data: "Approve",

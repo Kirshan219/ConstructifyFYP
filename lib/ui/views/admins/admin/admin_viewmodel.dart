@@ -15,7 +15,6 @@ class AdminViewModel extends BaseViewModel {
     _sharedpref.remove('cat');
     _navigationService.clearStackAndShow(Routes.loginView);
     _navigationService.replaceWithTransition(const LoginView(),
-        routeName: Routes.loginView,
-        transitionStyle: Transition.rightToLeft);
+        routeName: Routes.loginView, transitionStyle: Transition.rightToLeft);
   }
 }

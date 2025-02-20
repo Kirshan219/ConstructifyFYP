@@ -55,4 +55,15 @@ app.post('/updatestatus', async (req, res, next) => {
     }
 });
 
+app.post('/findone', async (req, res, next) => {
+    try{
+        const {email} = req.body;
+        const user = await usermodel.findOne({email});
+        res.status(200).json({status:true,data:user});
+    } catch (e){
+        console.log(e)
+        res.json({status:false,data:{}});
+    }
+});
+
 module.exports = app;

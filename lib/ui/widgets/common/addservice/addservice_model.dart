@@ -16,7 +16,9 @@ class AddserviceModel extends BaseViewModel {
   TextEditingController des = TextEditingController();
 
   bool update = false;
-  void first(Map data) {
+  String type = "";
+  void first(Map data, String typee) {
+    type = typee;
     if (data.isEmpty) {
       update = false;
     } else {
@@ -45,7 +47,7 @@ class AddserviceModel extends BaseViewModel {
             data['_id'], title.text, des.text, price.text, context);
       } else {
         check = await ApiHelper.registerservice(sharedpref.readString('number'),
-            title.text, des.text, price.text, context);
+            title.text, des.text, price.text, type, context);
       }
       if (check) {
         hideprogress(context);

@@ -21,49 +21,47 @@ class Userdetails extends StackedView<UserdetailsModel> {
     return InkWell(
       onTap: () => namebottom(context, viewModel),
       child: Container(
-        width: screenWidth(context),
-        height: 70,
-        margin: const EdgeInsetsDirectional.all(10),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(10),
-          color: red,
-        ),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(15, 0, 15, 15),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Container(
-                padding: const EdgeInsetsDirectional.all(10),
-                decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(50),
-                    color: getColorWithOpacity(white, 0.5)),
-                child: const Icon(
-                  Icons.menu,
-                ),
-              ),
-              horizontalSpaceSmall,
-              Column(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  text_helper(
-                      data: viewModel.sharedpref.readString('name'),
-                      fontWeight: FontWeight.bold,
-                      color: white,
-                      size: fontSize14),
-                  text_helper(
-                      data:
-                      viewModel.sharedpref.readString('number'),
-                      color: white,
-                      size: fontSize12),
-                ],
-              ),
-            ],
+          width: screenWidth(context),
+          height: 70,
+          margin: const EdgeInsetsDirectional.all(10),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10),
+            color: red,
           ),
-        )
-      ),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(15, 0, 15, 15),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Container(
+                  padding: const EdgeInsetsDirectional.all(10),
+                  decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(50),
+                      color: getColorWithOpacity(white, 0.5)),
+                  child: const Icon(
+                    Icons.menu,
+                  ),
+                ),
+                horizontalSpaceSmall,
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    text_helper(
+                        data: viewModel.sharedpref.readString('name'),
+                        fontWeight: FontWeight.bold,
+                        color: white,
+                        size: fontSize14),
+                    text_helper(
+                        data: viewModel.sharedpref.readString('number'),
+                        color: white,
+                        size: fontSize12),
+                  ],
+                ),
+              ],
+            ),
+          )),
     );
   }
 
@@ -99,10 +97,8 @@ class Userdetails extends StackedView<UserdetailsModel> {
                       ),
                     ),
                   ),
-                  placeholder: (context, url) =>
-                      displaysimpleprogress(context),
-                  errorWidget: (context, url, error) =>
-                  const Icon(Icons.error),
+                  placeholder: (context, url) => displaysimpleprogress(context),
+                  errorWidget: (context, url, error) => const Icon(Icons.error),
                 ),
                 Container(
                   width: screenWidth(context),
@@ -150,21 +146,18 @@ class Userdetails extends StackedView<UserdetailsModel> {
   Widget rowdata(String title, String des, BuildContext context) {
     return Container(
       width: screenWidth(context),
-      decoration: BoxDecoration(color: white, borderRadius: BorderRadius.circular(10)),
+      decoration:
+          BoxDecoration(color: white, borderRadius: BorderRadius.circular(10)),
       padding: const EdgeInsets.fromLTRB(10, 5, 10, 5),
       margin: const EdgeInsetsDirectional.only(bottom: 10),
       child: Row(
         children: [
           text_helper(
-              data: title,
-              fontWeight: FontWeight.bold,
-              size: fontSize14),
+              data: title, fontWeight: FontWeight.bold, size: fontSize14),
           horizontalSpaceMedium,
           Expanded(
             child: text_helper(
-                data: des,
-                textAlign: TextAlign.start,
-                size: fontSize14),
+                data: des, textAlign: TextAlign.start, size: fontSize14),
           ),
         ],
       ),

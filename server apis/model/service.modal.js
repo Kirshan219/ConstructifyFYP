@@ -19,6 +19,9 @@ const serviceSchema = new Schema({
     status:{
         type:String,
     },
+    type:{
+        type:String,
+    },
 });
 
 const serviceModel = db.model('serviceSchema',serviceSchema);

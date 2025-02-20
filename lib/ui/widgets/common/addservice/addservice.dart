@@ -11,8 +11,12 @@ import '../../../common/ui_helpers.dart';
 import 'addservice_model.dart';
 
 class Addservice extends StackedView<AddserviceModel> {
-  Addservice({super.key, required this.data});
+  Addservice({super.key, required this.data, required this.type});
   Map data;
+  String type;
+  // u -> user
+  // b -> boardcast
+  // p -> product
 
   @override
   Widget builder(
@@ -37,7 +41,11 @@ class Addservice extends StackedView<AddserviceModel> {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   text_helper(
-                    data: "Add Service",
+                    data: type == "p"
+                        ? "Add Product"
+                        : type == "b"
+                            ? "Bordcast"
+                            : "Add Service",
                     size: fontSize20,
                     fontWeight: FontWeight.bold,
                   ),
@@ -117,7 +125,13 @@ class Addservice extends StackedView<AddserviceModel> {
                         width: screenWidthCustom(context, 0.4),
                         color: viewModel.update ? black : red,
                         child: text_helper(
-                            data: viewModel.update ? "update" : "Add Service",
+                            data: viewModel.update
+                                ? "update"
+                                : type == "p"
+                                    ? "Add Product"
+                                    : type == "b"
+                                        ? "Bordcast"
+                                        : "Add Service",
                             fontWeight: FontWeight.bold,
                             color: white,
                             size: fontSize14))
@@ -133,7 +147,8 @@ class Addservice extends StackedView<AddserviceModel> {
   }
 
   @override
-  void onViewModelReady(AddserviceModel viewModel) => viewModel.first(data);
+  void onViewModelReady(AddserviceModel viewModel) =>
+      viewModel.first(data, type);
 
   @override
   AddserviceModel viewModelBuilder(

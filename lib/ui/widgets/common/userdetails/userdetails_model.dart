@@ -1,4 +1,5 @@
 import 'package:constructify/ui/views/auth/login/login_view.dart';
+import 'package:constructify/ui/views/chatcommon/allchat/allchat_view.dart';
 import 'package:stacked/stacked.dart';
 import 'package:stacked_services/stacked_services.dart';
 
@@ -19,9 +20,11 @@ class UserdetailsModel extends BaseViewModel {
     sharedpref.remove('deviceid');
     _navigationService.clearStackAndShow(Routes.loginView);
     _navigationService.replaceWithTransition(const LoginView(),
-        routeName: Routes.loginView,
-        transitionStyle: Transition.rightToLeft);
+        routeName: Routes.loginView, transitionStyle: Transition.rightToLeft);
   }
 
-  void allchats() {}
+  void allchats() {
+    _navigationService.navigateWithTransition(const AllchatView(),
+        routeName: Routes.allchatView, transitionStyle: Transition.rightToLeft);
+  }
 }
