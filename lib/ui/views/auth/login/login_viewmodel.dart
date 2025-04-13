@@ -1,3 +1,4 @@
+import 'package:constructify/ui/views/auth/signup/signup_view.dart';
 import 'package:constructify/ui/views/sellers/seller/seller_view.dart';
 import 'package:constructify/ui/views/shopkeeper/shopkeeper_view.dart';
 import 'package:constructify/ui/views/users/user/user_view.dart';
@@ -14,7 +15,6 @@ import '../../../../services/sharedpref_service.dart';
 import '../../../common/apihelper/apihelper.dart';
 import '../../../common/customwidget/snakbar_helper.dart';
 import '../../admins/admin/admin_view.dart';
-import '../singup/singup_view.dart';
 
 class LoginViewModel extends BaseViewModel {
   final _navigationService = locator<NavigationService>();
@@ -99,8 +99,8 @@ class LoginViewModel extends BaseViewModel {
   }
 
   void singup() {
-    _navigationService.navigateWithTransition(const SingupView(),
-        routeName: Routes.singupView, transitionStyle: Transition.rightToLeft);
+    _navigationService.navigateWithTransition(const SignupView(),
+        routeName: Routes.signupView, transitionStyle: Transition.rightToLeft);
   }
 
   Future<void> forgetpassword(BuildContext context) async {

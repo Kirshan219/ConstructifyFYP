@@ -4,7 +4,7 @@ import 'package:constructify/app/app.locator.dart';
 import '../helpers/test_helpers.dart';
 
 void main() {
-  group('SingupViewModel Tests -', () {
+  group('SignupViewModel Tests -', () {
     setUp(() => registerServices());
     tearDown(() => locator.reset());
   });

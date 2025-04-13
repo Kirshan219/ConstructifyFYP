@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:email_validator/email_validator.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:stacked/stacked.dart';
@@ -11,13 +12,12 @@ import '../../../../app/app.locator.dart';
 import '../../../../services/fire_service.dart';
 import '../../../common/apihelper/apihelper.dart';
 import '../../../common/apihelper/cloudinaryhelper.dart';
-import '../../../common/apihelper/firebsaeuploadhelper.dart';
 import '../../../common/customwidget/button_helper.dart';
 import '../../../common/customwidget/snakbar_helper.dart';
 import '../../../common/customwidget/text_helper.dart';
 import '../../../common/ui_helpers.dart';
 
-class SingupViewModel extends BaseViewModel {
+class SignupViewModel extends BaseViewModel {
   final _navigationService = locator<NavigationService>();
   final _firebase = locator<FireService>();
 

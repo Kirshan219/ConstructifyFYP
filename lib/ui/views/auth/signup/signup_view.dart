@@ -9,15 +9,15 @@ import '../../../common/customwidget/button_helper.dart';
 import '../../../common/customwidget/text_helper.dart';
 import '../../../common/customwidget/text_view_helper.dart';
 import '../../../common/ui_helpers.dart';
-import 'singup_viewmodel.dart';
+import 'signup_viewmodel.dart';
 
-class SingupView extends StackedView<SingupViewModel> {
-  const SingupView({Key? key}) : super(key: key);
+class SignupView extends StackedView<SignupViewModel> {
+  const SignupView({Key? key}) : super(key: key);
 
   @override
   Widget builder(
     BuildContext context,
-    SingupViewModel viewModel,
+    SignupViewModel viewModel,
     Widget? child,
   ) {
     return Scaffold(
@@ -161,7 +161,7 @@ class SingupView extends StackedView<SingupViewModel> {
     )));
   }
 
-  Widget cat(BuildContext context, SingupViewModel viewModel, String title,
+  Widget cat(BuildContext context, SignupViewModel viewModel, String title,
       String img) {
     return Expanded(
       child: InkWell(
@@ -224,8 +224,8 @@ class SingupView extends StackedView<SingupViewModel> {
   }
 
   @override
-  SingupViewModel viewModelBuilder(
+  SignupViewModel viewModelBuilder(
     BuildContext context,
   ) =>
-      SingupViewModel();
+      SignupViewModel();
 }
