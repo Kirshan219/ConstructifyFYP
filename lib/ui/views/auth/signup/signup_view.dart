@@ -93,7 +93,7 @@ class SignupView extends StackedView<SignupViewModel> {
             children: [
               cat(context, viewModel, "seller", "assets/seller.png"),
               cat(context, viewModel, "Buyer", "assets/user.png"),
-              cat(context, viewModel, "Shopkeeper", "assets/free.png"),
+              // cat(context, viewModel, "Shopkeeper", "assets/free.png"),
             ],
           ).animate(delay: 1100.milliseconds).fade().moveY(begin: 50, end: 0),
           verticalSpaceTiny,

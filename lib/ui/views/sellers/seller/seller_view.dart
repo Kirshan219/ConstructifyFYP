@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:constructify/ui/common/ui_helpers.dart';
 import 'package:constructify/ui/widgets/common/userdetails/userdetails.dart';
 import 'package:flutter/material.dart';
@@ -6,6 +7,7 @@ import 'package:stacked/stacked.dart';
 
 import '../../../common/apihelper/apihelper.dart';
 import '../../../common/app_colors.dart';
+import '../../../common/customwidget/button_helper.dart';
 import '../../../common/customwidget/snakbar_helper.dart';
 import '../../../common/customwidget/text_helper.dart';
 import '../../../widgets/common/addservice/addservice.dart';
@@ -54,7 +56,8 @@ class SellerView extends StackedView<SellerViewModel> {
                       child: TabBarView(
                         children: [
                           Tab0(viewModel, context),
-                          Tab1(),
+                          Tab1(viewModel, context),
+                          Tab2(),
                         ],
                       ),
                     ),
@@ -64,22 +67,35 @@ class SellerView extends StackedView<SellerViewModel> {
             )
           ],
         )),
-        floatingActionButton: FloatingActionButton(
-          onPressed: () => addservice(context, {}),
-          child: const Icon(
-            Icons.add,
-            size: 30,
-          ),
+        floatingActionButton: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            FloatingActionButton(
+              onPressed: () => addservice(context, {}, "p"),
+              child: const Icon(
+                Icons.miscellaneous_services_outlined,
+                size: 30,
+              ),
+            ),
+            verticalSpaceSmall,
+            FloatingActionButton(
+              onPressed: () => addservice(context, {}, "s"),
+              child: const Icon(
+                Icons.production_quantity_limits,
+                size: 30,
+              ),
+            ),
+          ],
         ));
   }
 
-  void addservice(BuildContext context, Map data) {
+  void addservice(BuildContext context, Map data, String typee) {
     showModalBottomSheet(
         context: context,
         isScrollControlled: true,
         builder: (context) {
           return Addservice(
-            type: "s",
+            type: typee,
             data: data,
           );
         });
@@ -99,7 +115,8 @@ class SellerView extends StackedView<SellerViewModel> {
               itemCount: snapshot.data.length,
               itemBuilder: (BuildContext context, int index) {
                 return InkWell(
-                  onTap: () => addservice(context, snapshot.data[index] as Map),
+                  onTap: () => addservice(context, snapshot.data[index] as Map,
+                      snapshot.data[index]['type']),
                   child: Container(
                     width: screenWidth(context),
                     margin: const EdgeInsetsDirectional.symmetric(
@@ -123,6 +140,10 @@ class SellerView extends StackedView<SellerViewModel> {
                               mainAxisAlignment: MainAxisAlignment.start,
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
+                                text_helper(
+                                    data: snapshot.data[index]['type'] == "p"
+                                        ? "Product" : "Service",
+                                    size: fontSize10),
                                 text_helper(
                                     data: snapshot.data[index]['title']
                                         .toString(),
@@ -174,7 +195,33 @@ class SellerView extends StackedView<SellerViewModel> {
     );
   }
 
-  Widget Tab1() {
+  Widget Tab1(SellerViewModel viewModel, BuildContext context) {
+    return FutureBuilder(
+      future: ApiHelper.getservice(),
+      builder: (BuildContext context, AsyncSnapshot snapshot) {
+        if (snapshot.hasData) {
+          return ListView.builder(
+            itemCount: snapshot.data.length,
+            itemBuilder: (BuildContext context, int index) {
+              if (snapshot.data[index]['number']['status'] == "true") {
+                return listdata(context, snapshot, index, viewModel);
+              } else {
+                return const SizedBox.shrink();
+              }
+            },
+          );
+        } else if (snapshot.hasError) {
+          return const Icon(
+            Icons.error,
+          );
+        } else {
+          return displaysimpleprogress(context);
+        }
+      },
+    );
+  }
+
+  Widget Tab2() {
     return Center(
       child: text_helper(data: "Booking has to be implemented"),
     );
@@ -212,6 +259,116 @@ class SellerView extends StackedView<SellerViewModel> {
         ],
       ),
     );
+  }
+
+  Widget listdata(BuildContext context, AsyncSnapshot snapshot, int index,
+      SellerViewModel viewModel) {
+    return 'b' == snapshot.data[index]['number']['type']
+        ? Container(
+            width: screenWidth(context),
+            padding: const EdgeInsetsDirectional.all(10),
+            margin: const EdgeInsetsDirectional.all(10),
+            decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(10),
+                color: white,
+                boxShadow: [
+                  BoxShadow(
+                      offset: const Offset(2, 2),
+                      color: getColorWithOpacity(red, 0.2),
+                      blurRadius: 2,
+                      spreadRadius: 2)
+                ]),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    CachedNetworkImage(
+                      imageUrl: snapshot.data[index]['user'][0]['img'],
+                      imageBuilder: (context, imageProvider) => ClipRRect(
+                        borderRadius: BorderRadius.circular(50),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(10),
+                          child: Container(
+                            width: screenWidthCustom(context, 0.15),
+                            height: screenWidthCustom(context, 0.15),
+                            decoration: BoxDecoration(
+                              image: DecorationImage(
+                                image: imageProvider,
+                                fit: BoxFit.cover,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      placeholder: (context, url) =>
+                          displaysimpleprogress(context),
+                      errorWidget: (context, url, error) =>
+                          const Icon(Icons.error),
+                    ),
+                    horizontalSpaceSmall,
+                    Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        text_helper(
+                          data: snapshot.data[index]['user'][0]['name'],
+                          size: fontSize14,
+                          fontWeight: FontWeight.bold,
+                        ),
+                        text_helper(
+                          data: snapshot.data[index]['user'][0]['number'],
+                          size: fontSize10,
+                        ),
+                        text_helper(
+                          data: snapshot.data[index]['user'][0]['email'],
+                          size: fontSize10,
+                        ),
+                      ],
+                    )
+                  ],
+                ),
+                verticalSpaceSmall,
+                Container(
+                  width: screenWidth(context),
+                  color: red,
+                  height: 2,
+                ),
+                verticalSpaceSmall,
+                text_helper(
+                  data: snapshot.data[index]['number']['title'],
+                  size: fontSize18,
+                  fontWeight: FontWeight.bold,
+                ),
+                text_helper(
+                  data: snapshot.data[index]['number']['des'],
+                  size: fontSize12,
+                  textAlign: TextAlign.start,
+                ),
+                verticalSpaceTiny,
+                rowtext(
+                    Iconsax.money5, snapshot.data[index]['number']['price']),
+                verticalSpaceMedium,
+                button_helper(
+                    onpress: () => viewModel
+                        .chat(snapshot.data[index]['user'][0]['email']),
+                    color: black,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Icon(Iconsax.book),
+                        horizontalSpaceTiny,
+                        text_helper(
+                            data: "Chat",
+                            fontWeight: FontWeight.bold,
+                            size: fontSize14),
+                      ],
+                    )),
+              ],
+            ),
+          )
+        : const SizedBox.shrink();
   }
 
   @override
