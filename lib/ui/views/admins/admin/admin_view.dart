@@ -9,6 +9,7 @@ import '../../../common/customwidget/button_helper.dart';
 import '../../../common/customwidget/snakbar_helper.dart';
 import '../../../common/customwidget/text_helper.dart';
 import '../../../common/ui_helpers.dart';
+import '../../../widgets/common/addservice/addservice.dart';
 import 'admin_viewmodel.dart';
 
 class AdminView extends StackedView<AdminViewModel> {
@@ -41,9 +42,11 @@ class AdminView extends StackedView<AdminViewModel> {
             child: Column(
           children: [
             c(context, "assets/user.png", "Users", "Update Status of all users",
-                () => user(context)),
+                () => user(context, false)),
+            c(context, "assets/user.png", "All Users", "All users",
+                () => user(context, true)),
             c(context, "assets/service.png", "Service", "Update Service Status",
-                () => service(context)),
+                () => service(context, viewModel)),
           ],
         )));
   }
@@ -89,7 +92,7 @@ class AdminView extends StackedView<AdminViewModel> {
     );
   }
 
-  void service(BuildContext context) {
+  void service(BuildContext context, AdminViewModel vie) {
     showModalBottomSheet(
         context: context,
         builder: (BuildContext context) {
@@ -103,122 +106,131 @@ class AdminView extends StackedView<AdminViewModel> {
                   return ListView.builder(
                     itemCount: snapshot.data.length,
                     itemBuilder: (BuildContext context, int index) {
-                      return Container(
-                        width: screenWidth(context),
-                        padding: const EdgeInsetsDirectional.all(10),
-                        margin: const EdgeInsetsDirectional.all(10),
-                        decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(10),
-                            color: white,
-                            boxShadow: [
-                              BoxShadow(
-                                  offset: const Offset(2, 2),
-                                  color: getColorWithOpacity(red, 0.2),
-                                  blurRadius: 2,
-                                  spreadRadius: 2)
-                            ]),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                CachedNetworkImage(
-                                  imageUrl: snapshot.data[index]['user'][0]
-                                      ['img'],
-                                  imageBuilder: (context, imageProvider) =>
-                                      ClipRRect(
-                                    borderRadius: BorderRadius.circular(50),
-                                    child: ClipRRect(
-                                      borderRadius: BorderRadius.circular(10),
-                                      child: Container(
-                                        width: screenWidthCustom(context, 0.15),
-                                        height:
-                                            screenWidthCustom(context, 0.15),
-                                        decoration: BoxDecoration(
-                                          image: DecorationImage(
-                                            image: imageProvider,
-                                            fit: BoxFit.cover,
+                      return InkWell(
+                        onTap: () => addservice(
+                            context,
+                            snapshot.data[index]['number'] as Map,
+                            snapshot.data[index]['number']['type'],
+                            vie),
+                        child: Container(
+                          width: screenWidth(context),
+                          padding: const EdgeInsetsDirectional.all(10),
+                          margin: const EdgeInsetsDirectional.all(10),
+                          decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(10),
+                              color: white,
+                              boxShadow: [
+                                BoxShadow(
+                                    offset: const Offset(2, 2),
+                                    color: getColorWithOpacity(red, 0.2),
+                                    blurRadius: 2,
+                                    spreadRadius: 2)
+                              ]),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  CachedNetworkImage(
+                                    imageUrl: snapshot.data[index]['user'][0]
+                                        ['img'],
+                                    imageBuilder: (context, imageProvider) =>
+                                        ClipRRect(
+                                      borderRadius: BorderRadius.circular(50),
+                                      child: ClipRRect(
+                                        borderRadius: BorderRadius.circular(10),
+                                        child: Container(
+                                          width:
+                                              screenWidthCustom(context, 0.15),
+                                          height:
+                                              screenWidthCustom(context, 0.15),
+                                          decoration: BoxDecoration(
+                                            image: DecorationImage(
+                                              image: imageProvider,
+                                              fit: BoxFit.cover,
+                                            ),
                                           ),
                                         ),
                                       ),
                                     ),
+                                    placeholder: (context, url) =>
+                                        displaysimpleprogress(context),
+                                    errorWidget: (context, url, error) =>
+                                        const Icon(Icons.error),
                                   ),
-                                  placeholder: (context, url) =>
-                                      displaysimpleprogress(context),
-                                  errorWidget: (context, url, error) =>
-                                      const Icon(Icons.error),
-                                ),
-                                horizontalSpaceSmall,
-                                Column(
-                                  mainAxisAlignment: MainAxisAlignment.start,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    text_helper(
-                                      data: snapshot.data[index]['user'][0]
-                                          ['name'],
-                                      size: fontSize14,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                    text_helper(
-                                      data: snapshot.data[index]['user'][0]
-                                          ['number'],
-                                      size: fontSize10,
-                                    ),
-                                    text_helper(
-                                      data: snapshot.data[index]['user'][0]
-                                          ['email'],
-                                      size: fontSize10,
-                                    ),
-                                  ],
-                                )
-                              ],
-                            ),
-                            verticalSpaceSmall,
-                            Container(
-                              width: screenWidth(context),
-                              color: red,
-                              height: 2,
-                            ),
-                            verticalSpaceSmall,
-                            text_helper(
-                              data: snapshot.data[index]['number']['title'],
-                              size: fontSize18,
-                              fontWeight: FontWeight.bold,
-                            ),
-                            text_helper(
-                              data: snapshot.data[index]['number']['des'],
-                              size: fontSize12,
-                              textAlign: TextAlign.start,
-                            ),
-                            verticalSpaceTiny,
-                            rowtext(Iconsax.money5,
-                                snapshot.data[index]['number']['price']),
-                            verticalSpaceMedium,
-                            // button_helper(
-                            //     onpress: () {
-                            //       displayprogress(context);
-                            //       ApiHelper.changeservicestatus(
-                            //         snapshot.data[index]['number']['_id'],
-                            //         context
-                            //       );
-                            //       hideprogress(context);
-                            //       Navigator.pop(context);
-                            //     },
-                            //     width: screenWidth(context),
-                            //     color: black,
-                            //     child: Row(
-                            //       mainAxisAlignment: MainAxisAlignment.center,
-                            //       children: [
-                            //         const Icon(Iconsax.status),
-                            //         horizontalSpaceTiny,
-                            //         text_helper(
-                            //             data: "Change Status",
-                            //             fontWeight: FontWeight.bold,
-                            //             size: fontSize14),
-                            //       ],
-                            //     )),
-                          ],
+                                  horizontalSpaceSmall,
+                                  Column(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      text_helper(
+                                        data: snapshot.data[index]['user'][0]
+                                            ['name'],
+                                        size: fontSize14,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                      text_helper(
+                                        data: snapshot.data[index]['user'][0]
+                                            ['number'],
+                                        size: fontSize10,
+                                      ),
+                                      text_helper(
+                                        data: snapshot.data[index]['user'][0]
+                                            ['email'],
+                                        size: fontSize10,
+                                      ),
+                                    ],
+                                  )
+                                ],
+                              ),
+                              verticalSpaceSmall,
+                              Container(
+                                width: screenWidth(context),
+                                color: red,
+                                height: 2,
+                              ),
+                              verticalSpaceSmall,
+                              text_helper(
+                                data: snapshot.data[index]['number']['title'],
+                                size: fontSize18,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              text_helper(
+                                data: snapshot.data[index]['number']['des'],
+                                size: fontSize12,
+                                textAlign: TextAlign.start,
+                              ),
+                              verticalSpaceTiny,
+                              rowtext(Iconsax.money5,
+                                  snapshot.data[index]['number']['price']),
+                              verticalSpaceMedium,
+                              // button_helper(
+                              //     onpress: () {
+                              //       displayprogress(context);
+                              //       ApiHelper.changeservicestatus(
+                              //         snapshot.data[index]['number']['_id'],
+                              //         context
+                              //       );
+                              //       hideprogress(context);
+                              //       Navigator.pop(context);
+                              //     },
+                              //     width: screenWidth(context),
+                              //     color: black,
+                              //     child: Row(
+                              //       mainAxisAlignment: MainAxisAlignment.center,
+                              //       children: [
+                              //         const Icon(Iconsax.status),
+                              //         horizontalSpaceTiny,
+                              //         text_helper(
+                              //             data: "Change Status",
+                              //             fontWeight: FontWeight.bold,
+                              //             size: fontSize14),
+                              //       ],
+                              //     )),
+                            ],
+                          ),
                         ),
                       );
                     },
@@ -236,7 +248,21 @@ class AdminView extends StackedView<AdminViewModel> {
         });
   }
 
-  void user(BuildContext context) {
+  Future<void> addservice(
+      BuildContext context, Map data, String typee, AdminViewModel vie) async {
+    await showModalBottomSheet(
+        context: context,
+        isScrollControlled: true,
+        builder: (context) {
+          return Addservice(
+            type: typee,
+            data: data,
+          );
+        });
+    vie.notifyListeners();
+  }
+
+  void user(BuildContext context, bool status) {
     showModalBottomSheet(
         context: context,
         builder: (BuildContext context) {
@@ -255,79 +281,14 @@ class AdminView extends StackedView<AdminViewModel> {
                     return ListView.builder(
                       itemCount: snapshot.data.length,
                       itemBuilder: (BuildContext context, int index) {
-                        if (snapshot.data[index]['status'] == "true") {
-                          return const SizedBox.shrink();
+                        if (status) {
+                          return con(context, snapshot, index, status);
                         } else {
-                          return Container(
-                            width: screenWidth(context),
-                            padding: const EdgeInsets.all(10),
-                            margin: const EdgeInsets.all(10),
-                            child: Column(
-                              children: [
-                                Row(
-                                  children: [
-                                    ClipRRect(
-                                      borderRadius: BorderRadius.circular(100),
-                                      child: CachedNetworkImage(
-                                        imageUrl: snapshot.data[index]['img'],
-                                        imageBuilder:
-                                            (context, imageProvider) =>
-                                                Container(
-                                          width:
-                                              screenWidthCustom(context, 0.12),
-                                          height:
-                                              screenWidthCustom(context, 0.12),
-                                          decoration: BoxDecoration(
-                                            image: DecorationImage(
-                                              image: imageProvider,
-                                              fit: BoxFit.cover,
-                                            ),
-                                          ),
-                                        ),
-                                        placeholder: (context, url) =>
-                                            displaysimpleprogress(context),
-                                        errorWidget: (context, url, error) =>
-                                            const Icon(
-                                          Icons.error,
-                                        ),
-                                      ),
-                                    ),
-                                    horizontalSpaceMedium,
-                                    Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        ro("name",
-                                            snapshot.data[index]['name']),
-                                        ro("number",
-                                            snapshot.data[index]['number']),
-                                        ro("email",
-                                            snapshot.data[index]['email']),
-                                      ],
-                                    )
-                                  ],
-                                ),
-                                verticalSpaceSmall,
-                                button_helper(
-                                    onpress: () async => {
-                                          displayprogress(context),
-                                          await ApiHelper.updatestatus(
-                                              snapshot.data[index]["_id"],
-                                              "true",
-                                              context),
-                                          hideprogress(context),
-                                          Navigator.pop(context)
-                                        },
-                                    width: screenWidth(context),
-                                    child: text_helper(
-                                      data: "Approve",
-                                      color: white,
-                                      size: fontSize10,
-                                      fontWeight: FontWeight.bold,
-                                    ))
-                              ],
-                            ),
-                          );
+                          if (snapshot.data[index]['status'] == "true") {
+                            return const SizedBox.shrink();
+                          } else {
+                            return con(context, snapshot, index, status);
+                          }
                         }
                       },
                     );
@@ -343,6 +304,70 @@ class AdminView extends StackedView<AdminViewModel> {
             ),
           );
         });
+  }
+
+  Widget con(
+      BuildContext context, AsyncSnapshot snapshot, int index, bool status) {
+    return Container(
+      width: screenWidth(context),
+      padding: const EdgeInsets.all(10),
+      margin: const EdgeInsets.all(10),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(100),
+                child: CachedNetworkImage(
+                  imageUrl: snapshot.data[index]['img'],
+                  imageBuilder: (context, imageProvider) => Container(
+                    width: screenWidthCustom(context, 0.12),
+                    height: screenWidthCustom(context, 0.12),
+                    decoration: BoxDecoration(
+                      image: DecorationImage(
+                        image: imageProvider,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                  ),
+                  placeholder: (context, url) => displaysimpleprogress(context),
+                  errorWidget: (context, url, error) => const Icon(
+                    Icons.error,
+                  ),
+                ),
+              ),
+              horizontalSpaceMedium,
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  ro("name", snapshot.data[index]['name']),
+                  ro("number", snapshot.data[index]['number']),
+                  ro("email", snapshot.data[index]['email']),
+                ],
+              )
+            ],
+          ),
+          verticalSpaceSmall,
+          status
+              ? const SizedBox.shrink()
+              : button_helper(
+                  onpress: () async => {
+                        displayprogress(context),
+                        await ApiHelper.updatestatus(
+                            snapshot.data[index]["_id"], "true", context),
+                        hideprogress(context),
+                        Navigator.pop(context)
+                      },
+                  width: screenWidth(context),
+                  child: text_helper(
+                    data: "Approve",
+                    color: white,
+                    size: fontSize10,
+                    fontWeight: FontWeight.bold,
+                  ))
+        ],
+      ),
+    );
   }
 
   Widget ro(String title, String des) {

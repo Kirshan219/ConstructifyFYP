@@ -50,8 +50,12 @@ class AllchatView extends StackedView<AllchatViewModel> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             FutureBuilder(
-                              future: ApiHelper.findone(
-                                  snapshot.data[index]['did']),
+                              future: snapshot.data[index]['did'] ==
+                                      viewModel.sharedpref.readString("email")
+                                  ? ApiHelper.findone(
+                                      snapshot.data[index]['uid'])
+                                  : ApiHelper.findone(
+                                      snapshot.data[index]['did']),
                               builder: (BuildContext context,
                                   AsyncSnapshot snapshot2) {
                                 if (snapshot2.hasData) {
