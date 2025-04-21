@@ -34,38 +34,38 @@ class Booking extends StackedView<BookingModel> {
             fontWeight: FontWeight.bold,
           ),
           verticalSpaceSmall,
-          text_helper(
-            data: "Auction",
-            size: fontSize14,
-            fontWeight: FontWeight.bold,
-            color: red,
-          ),
-          Wrap(
-            children: [
-              cat(
-                  context,
-                  viewModel,
-                  (int.parse(snapshot.data[index]['number']['price']) - 100)
-                      .toString()),
-              cat(
-                  context,
-                  viewModel,
-                  (int.parse(snapshot.data[index]['number']['price']) - 50)
-                      .toString()),
-              cat(context, viewModel, snapshot.data[index]['number']['price']),
-              cat(
-                  context,
-                  viewModel,
-                  (int.parse(snapshot.data[index]['number']['price']) + 50)
-                      .toString()),
-              cat(
-                  context,
-                  viewModel,
-                  (int.parse(snapshot.data[index]['number']['price']) + 100)
-                      .toString()),
-            ],
-          ),
-          verticalSpaceSmall,
+          // text_helper(
+          //   data: "Auction",
+          //   size: fontSize14,
+          //   fontWeight: FontWeight.bold,
+          //   color: red,
+          // ),
+          // Wrap(
+          //   children: [
+          //     cat(
+          //         context,
+          //         viewModel,
+          //         (int.parse(snapshot.data[index]['number']['price']) - 100)
+          //             .toString()),
+          //     cat(
+          //         context,
+          //         viewModel,
+          //         (int.parse(snapshot.data[index]['number']['price']) - 50)
+          //             .toString()),
+          //     cat(context, viewModel, snapshot.data[index]['number']['price']),
+          //     cat(
+          //         context,
+          //         viewModel,
+          //         (int.parse(snapshot.data[index]['number']['price']) + 50)
+          //             .toString()),
+          //     cat(
+          //         context,
+          //         viewModel,
+          //         (int.parse(snapshot.data[index]['number']['price']) + 100)
+          //             .toString()),
+          //   ],
+          // ),
+          // verticalSpaceSmall,
           button_helper(
               onpress: () => viewModel.book(
                   context,
