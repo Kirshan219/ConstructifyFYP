@@ -1,3 +1,4 @@
+import 'package:animated_rating_stars/animated_rating_stars.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:constructify/ui/widgets/common/booking/booking.dart';
 import 'package:flutter/material.dart';
@@ -10,6 +11,7 @@ import '../../../common/app_colors.dart';
 import '../../../common/customwidget/button_helper.dart';
 import '../../../common/customwidget/snakbar_helper.dart';
 import '../../../common/customwidget/text_helper.dart';
+import '../../../common/customwidget/text_view_helper.dart';
 import '../../../common/ui_helpers.dart';
 import '../../../widgets/common/addservice/addservice.dart';
 import '../../../widgets/common/userdetails/userdetails.dart';
@@ -216,6 +218,49 @@ class UserView extends StackedView<UserViewModel> {
                 verticalSpaceTiny,
                 rowtext(
                     Iconsax.money5, snapshot.data[index]['number']['price']),
+                FutureBuilder(
+                  future: ApiHelper.allratingbydid(
+                      snapshot.data[index]['number']['number']),
+                  builder: (BuildContext context, AsyncSnapshot snapshot) {
+                    if (snapshot.hasData) {
+                      if (snapshot.data.toString() == '[]') {
+                        return const SizedBox.shrink();
+                      } else {
+                        int lenth = snapshot.data.length;
+                        double total = 0;
+                        snapshot.data.forEach((element) {
+                          total += double.parse(element['rating'].toString());
+                        });
+                        return AnimatedRatingStars(
+                          initialRating: total / lenth,
+                          minRating: 0.0,
+                          maxRating: 5.0,
+                          filledColor: Colors.amber,
+                          emptyColor: Colors.grey,
+                          filledIcon: Icons.star,
+                          halfFilledIcon: Icons.star_half,
+                          emptyIcon: Icons.star_border,
+                          onChanged: (double rating) {},
+                          displayRatingValue: true,
+                          interactiveTooltips: true,
+                          customFilledIcon: Icons.star,
+                          customHalfFilledIcon: Icons.star_half,
+                          customEmptyIcon: Icons.star_border,
+                          starSize: 20,
+                          animationDuration: const Duration(milliseconds: 300),
+                          animationCurve: Curves.easeInOut,
+                          readOnly: true,
+                        );
+                      }
+                    } else if (snapshot.hasError) {
+                      return const Icon(
+                        Icons.error,
+                      );
+                    } else {
+                      return displaysimpleprogress(context);
+                    }
+                  },
+                ),
                 verticalSpaceMedium,
                 Row(
                   children: [
@@ -252,7 +297,22 @@ class UserView extends StackedView<UserViewModel> {
                   ],
                 ),
                 button_helper(
-                    onpress: () {},
+                    onpress: () => review(context, index, snapshot),
+                    color: black,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Icon(Iconsax.repeate_music1),
+                        horizontalSpaceTiny,
+                        text_helper(
+                            data: "Review",
+                            fontWeight: FontWeight.bold,
+                            size: fontSize14),
+                      ],
+                    )),
+                button_helper(
+                    onpress: () =>
+                        addreview(context, index, snapshot, viewModel),
                     color: black,
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -269,6 +329,85 @@ class UserView extends StackedView<UserViewModel> {
             ),
           )
         : const SizedBox.shrink();
+  }
+
+  void addreview(BuildContext context, int index, AsyncSnapshot snapshot,
+      UserViewModel viewModel) {
+    TextEditingController message = TextEditingController();
+    double a = 0;
+    showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return Dialog(
+            child: Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: white,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  text_helper(
+                    data: "Add Review",
+                    size: fontSize18,
+                    fontWeight: FontWeight.bold,
+                  ),
+                  verticalSpaceSmall,
+                  text_view_helper(
+                      hint: "Enter your review ", controller: message),
+                  AnimatedRatingStars(
+                    initialRating: 0,
+                    minRating: 0.0,
+                    maxRating: 5.0,
+                    filledColor: Colors.amber,
+                    emptyColor: Colors.grey,
+                    filledIcon: Icons.star,
+                    halfFilledIcon: Icons.star_half,
+                    emptyIcon: Icons.star_border,
+                    onChanged: (double rating) {
+                      a = rating;
+                    },
+                    displayRatingValue: true,
+                    interactiveTooltips: true,
+                    customFilledIcon: Icons.star,
+                    customHalfFilledIcon: Icons.star_half,
+                    customEmptyIcon: Icons.star_border,
+                    starSize: 20,
+                    animationDuration: const Duration(milliseconds: 300),
+                    animationCurve: Curves.easeInOut,
+                  ),
+                  verticalSpaceMedium,
+                  button_helper(
+                      onpress: () async {
+                        if (message.text.toString().isEmpty || a == 0) {
+                          show_snackbar(context, "Fill all fields");
+                        } else {
+                          displayprogress(context);
+                          await ApiHelper.registerrating(
+                            viewModel.sharedpref.readString("number"),
+                            snapshot.data[index]['user'][0]['number'],
+                            a.toString(),
+                            message.text,
+                          );
+                          hideprogress(context);
+                          Navigator.pop(context);
+                        }
+                      },
+                      color: red,
+                      width: screenWidthCustom(context, 1),
+                      child: text_helper(
+                        data: "Add Review",
+                        color: white,
+                        size: fontSize14,
+                        fontWeight: FontWeight.bold,
+                      ))
+                ],
+              ),
+            ),
+          );
+        });
   }
 
   Widget rowtext(IconData iconData, String text) {
@@ -346,6 +485,146 @@ class UserView extends StackedView<UserViewModel> {
           return Addservice(
             data: data,
             type: "b",
+          );
+        });
+  }
+
+  void review(BuildContext context, int index, AsyncSnapshot snapshot) {
+    showModalBottomSheet(
+        context: context,
+        isScrollControlled: true,
+        builder: (context) {
+          return Container(
+            height: screenHeightCustom(context, 0.5),
+            color: Colors.white,
+            child: FutureBuilder(
+              future: ApiHelper.allratingbydid(
+                  snapshot.data[index]['number']['number']),
+              builder: (BuildContext context, AsyncSnapshot snapshot) {
+                if (snapshot.hasData) {
+                  if (snapshot.data.toString() == '[]') {
+                    return const SizedBox.shrink();
+                  } else {
+                    return ListView.builder(
+                      itemCount: snapshot.data.length,
+                      itemBuilder: (BuildContext context, int index) {
+                        return Container(
+                            padding: const EdgeInsets.all(10),
+                            margin: const EdgeInsets.all(10),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(10),
+                              color: white,
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.grey.withOpacity(0.3),
+                                  offset: const Offset(0, 4),
+                                  blurRadius: 6,
+                                )
+                              ],
+                            ),
+                            child: Column(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  FutureBuilder(
+                                    future: ApiHelper.findonenumber(
+                                        snapshot.data[index]['uid']),
+                                    builder: (BuildContext context,
+                                        AsyncSnapshot snapshot2) {
+                                      if (snapshot2.hasData) {
+                                        if (snapshot2.data.toString() == '[]') {
+                                          return SizedBox();
+                                        } else {
+                                          return Row(
+                                            children: [
+                                              CachedNetworkImage(
+                                                imageUrl: snapshot2.data['img'],
+                                                imageBuilder:
+                                                    (context, imageProvider) =>
+                                                        ClipRRect(
+                                                  borderRadius:
+                                                      BorderRadius.circular(50),
+                                                  child: ClipRRect(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            10),
+                                                    child: Container(
+                                                      width: screenWidthCustom(
+                                                          context, 0.15),
+                                                      height: screenWidthCustom(
+                                                          context, 0.15),
+                                                      decoration: BoxDecoration(
+                                                        image: DecorationImage(
+                                                          image: imageProvider,
+                                                          fit: BoxFit.cover,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ),
+                                                placeholder: (context, url) =>
+                                                    displaysimpleprogress(
+                                                        context),
+                                                errorWidget:
+                                                    (context, url, error) =>
+                                                        const Icon(Icons.error),
+                                              ),
+                                              horizontalSpaceSmall,
+                                              Column(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.start,
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  text_helper(
+                                                    data:
+                                                        snapshot2.data['name'],
+                                                    size: fontSize14,
+                                                    fontWeight: FontWeight.bold,
+                                                  ),
+                                                  text_helper(
+                                                    data: snapshot2
+                                                        .data['number'],
+                                                    size: fontSize10,
+                                                  ),
+                                                  text_helper(
+                                                    data:
+                                                        snapshot2.data['email'],
+                                                    size: fontSize10,
+                                                  ),
+                                                ],
+                                              )
+                                            ],
+                                          );
+                                        }
+                                      } else if (snapshot2.hasError) {
+                                        return const Icon(
+                                          Icons.error,
+                                        );
+                                      } else {
+                                        return displaysimpleprogress(context);
+                                      }
+                                    },
+                                  ),
+                                  verticalSpaceMedium,
+                                  text_helper(
+                                      data: snapshot.data[index]['review'],
+                                      fontWeight: FontWeight.bold,
+                                      textAlign: TextAlign.start,
+                                      size: fontSize18),
+                                ]));
+                      },
+                    );
+                  }
+                } else if (snapshot.hasError) {
+                  return const Icon(
+                    Icons.error,
+                  );
+                } else {
+                  return displaysimpleprogress(context);
+                }
+              },
+            ),
           );
         });
   }

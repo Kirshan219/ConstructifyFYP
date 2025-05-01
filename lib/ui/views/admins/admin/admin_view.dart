@@ -349,7 +349,37 @@ class AdminView extends StackedView<AdminViewModel> {
           ),
           verticalSpaceSmall,
           status
-              ? const SizedBox.shrink()
+              ? snapshot.data[index]['status'] == "true"?
+              button_helper(
+                  onpress: () async => {
+                    displayprogress(context),
+                    await ApiHelper.updatestatus(
+                        snapshot.data[index]["_id"], "false", context),
+                    hideprogress(context),
+                    Navigator.pop(context)
+                  },
+                  width: screenWidth(context),
+                  child: text_helper(
+                    data: "Suspend",
+                    color: white,
+                    size: fontSize10,
+                    fontWeight: FontWeight.bold,
+                  )):
+              button_helper(
+                  onpress: () async => {
+                    displayprogress(context),
+                    await ApiHelper.updatestatus(
+                        snapshot.data[index]["_id"], "true", context),
+                    hideprogress(context),
+                    Navigator.pop(context)
+                  },
+                  width: screenWidth(context),
+                  child: text_helper(
+                    data: "Approve",
+                    color: white,
+                    size: fontSize10,
+                    fontWeight: FontWeight.bold,
+                  ))
               : button_helper(
                   onpress: () async => {
                         displayprogress(context),

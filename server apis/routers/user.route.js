@@ -65,5 +65,15 @@ app.post('/findone', async (req, res, next) => {
         res.json({status:false,data:{}});
     }
 });
+app.post('/findonenumber', async (req, res, next) => {
+    try{
+        const {number} = req.body;
+        const user = await usermodel.findOne({number});
+        res.status(200).json({status:true,data:user});
+    } catch (e){
+        console.log(e)
+        res.json({status:false,data:{}});
+    }
+});
 
 module.exports = app;

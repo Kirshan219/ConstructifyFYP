@@ -13,6 +13,7 @@ const loginlink = "${url}login";
 const updatestatuslink = "${url}updatestatus";
 const alluserslink = "${url}allusers";
 const findonelink = "${url}findone";
+const findonenumberlink = "${url}findonenumber";
 
 // services
 const registerservicelink = "${url}registerservice";
@@ -28,6 +29,18 @@ const registerchatlink = "${url}registerchat";
 const allchatbyidlink = "${url}allchatbyid";
 const addchatlink = "${url}addchat";
 const allchatbydidlink = "${url}allchatbydid";
+
+// bookings
+const registerbookinglink = "${url}registerbooking";
+const allbookingbyuidlink = "${url}allbookingbyuid";
+const allbookingbysidlink = "${url}allbookingbysid";
+const allbookinglink = "${url}allbooking";
+const bookingupdatestatuslink = "${url}bookingupdatestatus";
+const bookingupdateisstatuslink = "${url}bookingupdateisstatus";
+
+// rating
+const registerratinglink = "${url}registerrating";
+const allratingbydidlink = "${url}allratingbydid";
 
 class ApiHelper {
   static Future<bool> registration(
@@ -120,6 +133,50 @@ class ApiHelper {
     }
   }
 
+  static Future<Map> findonenumber(String number) async {
+    try {
+      var response = await http.post(Uri.parse(findonenumberlink),
+          headers: {"Content-Type": "application/json"},
+          body: jsonEncode({"number": number}));
+      var data = jsonDecode(utf8.decode(response.bodyBytes))['data'] as Map;
+      return data;
+    } catch (e) {
+      return {};
+    }
+  }
+
+  // rating
+  static Future<Map> registerrating(
+      String uid, String did, String ratings, String review) async {
+    try {
+      var response = await http.post(Uri.parse(registerratinglink),
+          headers: {"Content-Type": "application/json"},
+          body: jsonEncode({
+            "uid": uid,
+            "did": did,
+            "rating": ratings,
+            "review": review,
+          }));
+      var data = jsonDecode(utf8.decode(response.bodyBytes));
+      return data;
+    } catch (e) {
+      return {};
+    }
+  }
+
+  static Future<List> allratingbydid(String did) async {
+    try {
+      var response = await http.post(Uri.parse(allratingbydidlink),
+          headers: {"Content-Type": "application/json"},
+          body: jsonEncode({"did": did}));
+      var data = jsonDecode(utf8.decode(response.bodyBytes));
+      return data['data'];
+    } catch (e) {
+      return [];
+    }
+  }
+
+
   // services
   static Future<bool> registerservice(String number, String title, String des,
       String price, String type, BuildContext context) async {
@@ -201,6 +258,18 @@ class ApiHelper {
     }
   }
 
+  static Future<Map> getoneservice(String id) async {
+    try {
+      var response = await http.post(Uri.parse(getoneservicelink),
+          headers: {"Content-Type": "application/json"},
+          body: jsonEncode({"id": id}));
+      var data = jsonDecode(utf8.decode(response.bodyBytes))['data'] as Map;
+      return data;
+    } catch (e) {
+      return {};
+    }
+  }
+
   static Future<bool> deleteservice(String id, BuildContext context) async {
     try {
       var response = await http.post(Uri.parse(deleteservicelink),
@@ -271,6 +340,83 @@ class ApiHelper {
       // await FirebaseHelper.sendnotificationto(
       //     d['deviceid'], "New Message", dataa['mess']);
       return data['status'] as bool;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  // booking
+  static Future<bool> registerbooking(String uid, String sid, String sverid,
+      String price, String date, BuildContext context) async {
+    try {
+      var response = await http.post(Uri.parse(registerbookinglink),
+          headers: {"Content-Type": "application/json"},
+          body: jsonEncode({
+            "uid": uid,
+            "sid": sid,
+            "sverid": sverid,
+            "date": date,
+            "notes": price,
+            "status": "new",
+            "isstatus": "true",
+          }));
+      var data = jsonDecode(utf8.decode(response.bodyBytes));
+      return data['status'] as bool;
+    } catch (e) {
+      show_snackbar(context, 'try again later');
+      return false;
+    }
+  }
+
+  static Future<List> allbookingbyuid(String uid) async {
+    try {
+      var response = await http.post(Uri.parse(allbookingbyuidlink),
+          headers: {"Content-Type": "application/json"},
+          body: jsonEncode({'uid': uid}));
+      return jsonDecode(utf8.decode(response.bodyBytes))['data'] as List;
+    } catch (e) {
+      return [];
+    }
+  }
+
+  static Future<List> allbookingbysid(String sid) async {
+    try {
+      var response = await http.post(Uri.parse(allbookingbysidlink),
+          headers: {"Content-Type": "application/json"},
+          body: jsonEncode({'sid': sid}));
+      return jsonDecode(utf8.decode(response.bodyBytes))['data'] as List;
+    } catch (e) {
+      return [];
+    }
+  }
+
+  static Future<List> allbooking() async {
+    try {
+      var response = await http.post(Uri.parse(allbookinglink),
+          headers: {"Content-Type": "application/json"});
+      return jsonDecode(utf8.decode(response.bodyBytes))['data'] as List;
+    } catch (e) {
+      return [];
+    }
+  }
+
+  static Future<bool> bookingupdatestatus(String id, String status) async {
+    try {
+      var response = await http.post(Uri.parse(bookingupdatestatuslink),
+          headers: {"Content-Type": "application/json"},
+          body: jsonEncode({"id": id, "status": status}));
+      return jsonDecode(utf8.decode(response.bodyBytes))['status'];
+    } catch (e) {
+      return false;
+    }
+  }
+
+  static Future<bool> bookingupdateisstatus(String id, String isstatus) async {
+    try {
+      var response = await http.post(Uri.parse(bookingupdateisstatuslink),
+          headers: {"Content-Type": "application/json"},
+          body: jsonEncode({"id": id, "isstatus": isstatus}));
+      return jsonDecode(utf8.decode(response.bodyBytes))['status'];
     } catch (e) {
       return false;
     }

@@ -47,7 +47,7 @@ class ChatingView extends StackedView<ChatingViewModel> {
                       itemBuilder: (BuildContext context, int index) {
                         return Align(
                           alignment: l[index]['sendby'] ==
-                                  viewModel.sharedpref.readString("phone")
+                                  viewModel.sharedpref.readString("email")
                               ? Alignment.centerRight
                               : Alignment.centerLeft,
                           child: Container(
@@ -56,7 +56,7 @@ class ChatingView extends StackedView<ChatingViewModel> {
                               margin: const EdgeInsets.all(10),
                               decoration: BoxDecoration(
                                 color: l[index]['sendby'] ==
-                                        viewModel.sharedpref.readString("phone")
+                                        viewModel.sharedpref.readString("email")
                                     ? getColorWithOpacity(Colors.green, 0.3)
                                     : getColorWithOpacity(Colors.amber, 0.3),
                                 borderRadius: BorderRadius.circular(10),
@@ -133,7 +133,7 @@ class ChatingView extends StackedView<ChatingViewModel> {
                       await ApiHelper.addchat(
                           id,
                           {
-                            "sendby": viewModel.sharedpref.readString("phone"),
+                            "sendby": viewModel.sharedpref.readString("email"),
                             "mess": viewModel.chat.text,
                             "date": DateTime.now().toString()
                           },

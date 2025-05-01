@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:constructify/ui/common/ui_helpers.dart';
+import 'package:constructify/ui/widgets/common/orders/orders.dart';
 import 'package:constructify/ui/widgets/common/userdetails/userdetails.dart';
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
@@ -30,7 +31,7 @@ class SellerView extends StackedView<SellerViewModel> {
             verticalSpaceSmall,
             Expanded(
               child: DefaultTabController(
-                length: 2,
+                length: 3,
                 child: Column(
                   children: [
                     Container(
@@ -142,7 +143,8 @@ class SellerView extends StackedView<SellerViewModel> {
                               children: [
                                 text_helper(
                                     data: snapshot.data[index]['type'] == "p"
-                                        ? "Product" : "Service",
+                                        ? "Product"
+                                        : "Service",
                                     size: fontSize10),
                                 text_helper(
                                     data: snapshot.data[index]['title']
@@ -222,8 +224,8 @@ class SellerView extends StackedView<SellerViewModel> {
   }
 
   Widget Tab2() {
-    return Center(
-      child: text_helper(data: "Booking has to be implemented"),
+    return Orders(
+      servant: true,
     );
   }
 
