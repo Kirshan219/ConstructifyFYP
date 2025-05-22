@@ -121,7 +121,7 @@ class Addservice extends StackedView<AddserviceModel> {
                         .moveY(begin: 50, end: 0)
                     : const SizedBox.shrink(),
                 button_helper(
-                        onpress: () => viewModel.addservice(context, data),
+                        onpress: () => viewModel.addservice(context, data, type),
                         width: screenWidthCustom(context, 0.4),
                         color: viewModel.update ? black : red,
                         child: text_helper(

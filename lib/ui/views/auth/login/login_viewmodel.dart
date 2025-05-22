@@ -53,7 +53,7 @@ class LoginViewModel extends BaseViewModel {
           _sharedpref.setString('email', value['email']);
           _sharedpref.setString('cat', cat);
           _sharedpref.setString('img', value['img']);
-          _sharedpref.setString('deviceid', value['img']);
+          _sharedpref.setString('deviceid', value['deviceid']);
 
           _sharedpref.setString("auth", 'true');
           hideprogress(context);

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:stacked/stacked.dart';
 
 import '../../../common/apihelper/apihelper.dart';
+import '../../../common/apihelper/firebsaeuploadhelper.dart';
 import '../../../common/app_colors.dart';
 import '../../../common/customwidget/snakbar_helper.dart';
 import '../../../common/customwidget/text_helper.dart';
@@ -45,6 +46,7 @@ class ChatingView extends StackedView<ChatingViewModel> {
                       itemCount: l.length,
                       reverse: true,
                       itemBuilder: (BuildContext context, int index) {
+                        print(l[index]['sendby']);
                         return Align(
                           alignment: l[index]['sendby'] ==
                                   viewModel.sharedpref.readString("email")
@@ -138,6 +140,10 @@ class ChatingView extends StackedView<ChatingViewModel> {
                             "date": DateTime.now().toString()
                           },
                           did);
+                      FirebaseHelper.sendPushMessage(
+                          viewModel.sharedpref.readString("deviceid"),
+                          "New Message",
+                          viewModel.chat.text);
                       viewModel.chat.clear();
                       viewModel.notifyListeners();
                     },

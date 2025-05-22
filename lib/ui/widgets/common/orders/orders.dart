@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:constructify/app/app.dart';
 import 'package:flutter/material.dart';
 import 'package:stacked/stacked.dart';
 
@@ -23,6 +24,7 @@ class Orders extends StackedView<OrdersModel> {
   ) {
     return Scaffold(
       backgroundColor: Colors.white,
+      appBar: !servant ? AppBar() : null,
       body: SafeArea(
         child: Column(
           children: [
