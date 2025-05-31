@@ -121,6 +121,11 @@ class Userdetails extends StackedView<UserdetailsModel> {
                           onpress: () => viewModel.allorders(),
                           width: screenWidth(context),
                           child: rowtext(Icons.card_travel, "Orders")),
+                      button_helper(
+                          onpress: () => viewModel.wishlist(),
+                          width: screenWidth(context),
+                          child: rowtext(Icons.bookmark, "Wishlist")),
+
                     ],
                   ),
                 ),

@@ -30,7 +30,7 @@ class ShopkeeperView extends StackedView<ShopkeeperViewModel> {
             verticalSpaceSmall,
             Expanded(
               child: DefaultTabController(
-                length: 3,
+                length: 4,
                 child: Column(
                   children: [
                     Container(
@@ -56,7 +56,8 @@ class ShopkeeperView extends StackedView<ShopkeeperViewModel> {
                       child: TabBarView(
                         children: [
                           Tab0(viewModel, context),
-                          Tab1(viewModel, context),
+                          Tab1(viewModel, context, 'b'),
+                          Tab1(viewModel, context, 'a'),
                           Tab2(),
                         ],
                       ),
@@ -177,7 +178,7 @@ class ShopkeeperView extends StackedView<ShopkeeperViewModel> {
     );
   }
 
-  Widget Tab1(ShopkeeperViewModel viewModel, BuildContext context) {
+  Widget Tab1(ShopkeeperViewModel viewModel, BuildContext context, String type) {
     return FutureBuilder(
       future: ApiHelper.getservice(),
       builder: (BuildContext context, AsyncSnapshot snapshot) {
@@ -186,7 +187,7 @@ class ShopkeeperView extends StackedView<ShopkeeperViewModel> {
             itemCount: snapshot.data.length,
             itemBuilder: (BuildContext context, int index) {
               if (snapshot.data[index]['number']['status'] == "true") {
-                return listdata(context, snapshot, index, viewModel);
+                return listdata(context, snapshot, index, viewModel, type);
               } else {
                 return const SizedBox.shrink();
               }
@@ -244,8 +245,8 @@ class ShopkeeperView extends StackedView<ShopkeeperViewModel> {
   }
 
   Widget listdata(BuildContext context, AsyncSnapshot snapshot, int index,
-      ShopkeeperViewModel viewModel) {
-    return 'b' == snapshot.data[index]['number']['type']
+      ShopkeeperViewModel viewModel, String type) {
+    return type == snapshot.data[index]['number']['type']
         ? Container(
             width: screenWidth(context),
             padding: const EdgeInsetsDirectional.all(10),

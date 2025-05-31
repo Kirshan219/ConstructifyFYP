@@ -14,6 +14,7 @@ import 'package:constructify/ui/views/chatcommon/chating/chating_view.dart';
 import 'package:constructify/ui/views/shopkeeper/shopkeeper_view.dart';
 import 'package:constructify/ui/views/auth/signup/signup_view.dart';
 import 'package:constructify/ui/views/auth/signup/signup_view.dart';
+import 'package:constructify/ui/views/wishlist/wishlist_view.dart';
 // @stacked-import
 
 @StackedApp(
@@ -28,6 +29,7 @@ import 'package:constructify/ui/views/auth/signup/signup_view.dart';
     MaterialRoute(page: ShopkeeperView),
     MaterialRoute(page: SignupView),
     MaterialRoute(page: SignupView),
+    MaterialRoute(page: WishlistView),
 // @stacked-route
   ],
   dependencies: [

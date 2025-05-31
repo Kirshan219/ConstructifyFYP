@@ -16,10 +16,11 @@ import 'package:constructify/ui/views/sellers/seller/seller_view.dart' as _i3;
 import 'package:constructify/ui/views/shopkeeper/shopkeeper_view.dart' as _i9;
 import 'package:constructify/ui/views/startup/startup_view.dart' as _i2;
 import 'package:constructify/ui/views/users/user/user_view.dart' as _i4;
-import 'package:flutter/material.dart' as _i11;
+import 'package:constructify/ui/views/wishlist/wishlist_view.dart' as _i11;
+import 'package:flutter/material.dart' as _i12;
 import 'package:flutter/material.dart';
 import 'package:stacked/stacked.dart' as _i1;
-import 'package:stacked_services/stacked_services.dart' as _i12;
+import 'package:stacked_services/stacked_services.dart' as _i13;
 
 class Routes {
   static const startupView = '/startup-view';
@@ -40,7 +41,7 @@ class Routes {
 
   static const signupView = '/signup-view';
 
-  // static const signupView = '/signup-view';
+  static const wishlistView = '/wishlist-view';
 
   static const all = <String>{
     startupView,
@@ -52,6 +53,7 @@ class Routes {
     chatingView,
     shopkeeperView,
     signupView,
+    wishlistView,
   };
 }
 
@@ -97,62 +99,72 @@ class StackedRouter extends _i1.RouterBase {
       Routes.signupView,
       page: _i10.SignupView,
     ),
+    _i1.RouteDef(
+      Routes.wishlistView,
+      page: _i11.WishlistView,
+    ),
   ];
 
   final _pagesMap = <Type, _i1.StackedRouteFactory>{
     _i2.StartupView: (data) {
-      return _i11.MaterialPageRoute<dynamic>(
+      return _i12.MaterialPageRoute<dynamic>(
         builder: (context) => const _i2.StartupView(),
         settings: data,
       );
     },
     _i3.SellerView: (data) {
-      return _i11.MaterialPageRoute<dynamic>(
+      return _i12.MaterialPageRoute<dynamic>(
         builder: (context) => const _i3.SellerView(),
         settings: data,
       );
     },
     _i4.UserView: (data) {
-      return _i11.MaterialPageRoute<dynamic>(
+      return _i12.MaterialPageRoute<dynamic>(
         builder: (context) => const _i4.UserView(),
         settings: data,
       );
     },
     _i5.AdminView: (data) {
-      return _i11.MaterialPageRoute<dynamic>(
+      return _i12.MaterialPageRoute<dynamic>(
         builder: (context) => const _i5.AdminView(),
         settings: data,
       );
     },
     _i6.LoginView: (data) {
-      return _i11.MaterialPageRoute<dynamic>(
+      return _i12.MaterialPageRoute<dynamic>(
         builder: (context) => const _i6.LoginView(),
         settings: data,
       );
     },
     _i7.AllchatView: (data) {
-      return _i11.MaterialPageRoute<dynamic>(
+      return _i12.MaterialPageRoute<dynamic>(
         builder: (context) => const _i7.AllchatView(),
         settings: data,
       );
     },
     _i8.ChatingView: (data) {
       final args = data.getArgs<ChatingViewArguments>(nullOk: false);
-      return _i11.MaterialPageRoute<dynamic>(
+      return _i12.MaterialPageRoute<dynamic>(
         builder: (context) =>
             _i8.ChatingView(key: args.key, id: args.id, did: args.did),
         settings: data,
       );
     },
     _i9.ShopkeeperView: (data) {
-      return _i11.MaterialPageRoute<dynamic>(
+      return _i12.MaterialPageRoute<dynamic>(
         builder: (context) => const _i9.ShopkeeperView(),
         settings: data,
       );
     },
     _i10.SignupView: (data) {
-      return _i11.MaterialPageRoute<dynamic>(
+      return _i12.MaterialPageRoute<dynamic>(
         builder: (context) => const _i10.SignupView(),
+        settings: data,
+      );
+    },
+    _i11.WishlistView: (data) {
+      return _i12.MaterialPageRoute<dynamic>(
+        builder: (context) => const _i11.WishlistView(),
         settings: data,
       );
     },
@@ -172,7 +184,7 @@ class ChatingViewArguments {
     required this.did,
   });
 
-  final _i11.Key? key;
+  final _i12.Key? key;
 
   final String id;
 
@@ -195,7 +207,7 @@ class ChatingViewArguments {
   }
 }
 
-extension NavigatorStateExtension on _i12.NavigationService {
+extension NavigatorStateExtension on _i13.NavigationService {
   Future<dynamic> navigateToStartupView([
     int? routerId,
     bool preventDuplicates = true,
@@ -281,7 +293,7 @@ extension NavigatorStateExtension on _i12.NavigationService {
   }
 
   Future<dynamic> navigateToChatingView({
-    _i11.Key? key,
+    _i12.Key? key,
     required String id,
     required String did,
     int? routerId,
@@ -312,33 +324,33 @@ extension NavigatorStateExtension on _i12.NavigationService {
         transition: transition);
   }
 
-  // Future<dynamic> navigateToSignupView([
-  //   int? routerId,
-  //   bool preventDuplicates = true,
-  //   Map<String, String>? parameters,
-  //   Widget Function(BuildContext, Animation<double>, Animation<double>, Widget)?
-  //       transition,
-  // ]) async {
-  //   return navigateTo<dynamic>(Routes.signupView,
-  //       id: routerId,
-  //       preventDuplicates: preventDuplicates,
-  //       parameters: parameters,
-  //       transition: transition);
-  // }
+  Future<dynamic> navigateToSignupView([
+    int? routerId,
+    bool preventDuplicates = true,
+    Map<String, String>? parameters,
+    Widget Function(BuildContext, Animation<double>, Animation<double>, Widget)?
+        transition,
+  ]) async {
+    return navigateTo<dynamic>(Routes.signupView,
+        id: routerId,
+        preventDuplicates: preventDuplicates,
+        parameters: parameters,
+        transition: transition);
+  }
 
-  // Future<dynamic> navigateToSignupView([
-  //   int? routerId,
-  //   bool preventDuplicates = true,
-  //   Map<String, String>? parameters,
-  //   Widget Function(BuildContext, Animation<double>, Animation<double>, Widget)?
-  //       transition,
-  // ]) async {
-  //   return navigateTo<dynamic>(Routes.signupView,
-  //       id: routerId,
-  //       preventDuplicates: preventDuplicates,
-  //       parameters: parameters,
-  //       transition: transition);
-  // }
+  Future<dynamic> navigateToWishlistView([
+    int? routerId,
+    bool preventDuplicates = true,
+    Map<String, String>? parameters,
+    Widget Function(BuildContext, Animation<double>, Animation<double>, Widget)?
+        transition,
+  ]) async {
+    return navigateTo<dynamic>(Routes.wishlistView,
+        id: routerId,
+        preventDuplicates: preventDuplicates,
+        parameters: parameters,
+        transition: transition);
+  }
 
   Future<dynamic> replaceWithStartupView([
     int? routerId,
@@ -425,7 +437,7 @@ extension NavigatorStateExtension on _i12.NavigationService {
   }
 
   Future<dynamic> replaceWithChatingView({
-    _i11.Key? key,
+    _i12.Key? key,
     required String id,
     required String did,
     int? routerId,
@@ -470,17 +482,17 @@ extension NavigatorStateExtension on _i12.NavigationService {
         transition: transition);
   }
 
-  // Future<dynamic> replaceWithSignupView([
-  //   int? routerId,
-  //   bool preventDuplicates = true,
-  //   Map<String, String>? parameters,
-  //   Widget Function(BuildContext, Animation<double>, Animation<double>, Widget)?
-  //       transition,
-  // ]) async {
-  //   return replaceWith<dynamic>(Routes.signupView,
-  //       id: routerId,
-  //       preventDuplicates: preventDuplicates,
-  //       parameters: parameters,
-  //       transition: transition);
-  // }
+  Future<dynamic> replaceWithWishlistView([
+    int? routerId,
+    bool preventDuplicates = true,
+    Map<String, String>? parameters,
+    Widget Function(BuildContext, Animation<double>, Animation<double>, Widget)?
+        transition,
+  ]) async {
+    return replaceWith<dynamic>(Routes.wishlistView,
+        id: routerId,
+        preventDuplicates: preventDuplicates,
+        parameters: parameters,
+        transition: transition);
+  }
 }

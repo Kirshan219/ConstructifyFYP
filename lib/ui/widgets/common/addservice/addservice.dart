@@ -17,6 +17,7 @@ class Addservice extends StackedView<AddserviceModel> {
   // u -> user
   // b -> boardcast
   // p -> product
+  // a -> auction
 
   @override
   Widget builder(
@@ -45,7 +46,9 @@ class Addservice extends StackedView<AddserviceModel> {
                         ? "Add Product"
                         : type == "b"
                             ? "Bordcast"
-                            : "Add Service",
+                            : type == "a"
+                                ? "Auction"
+                                : "Add Service",
                     size: fontSize20,
                     fontWeight: FontWeight.bold,
                   ),
@@ -121,7 +124,8 @@ class Addservice extends StackedView<AddserviceModel> {
                         .moveY(begin: 50, end: 0)
                     : const SizedBox.shrink(),
                 button_helper(
-                        onpress: () => viewModel.addservice(context, data, type),
+                        onpress: () =>
+                            viewModel.addservice(context, data, type),
                         width: screenWidthCustom(context, 0.4),
                         color: viewModel.update ? black : red,
                         child: text_helper(
@@ -130,7 +134,9 @@ class Addservice extends StackedView<AddserviceModel> {
                                 : type == "p"
                                     ? "Add Product"
                                     : type == "b"
-                                        ? "Bordcast"
+                                        ? type == "a"
+                                            ? "Auction"
+                                            : "Bordcast"
                                         : "Add Service",
                             fontWeight: FontWeight.bold,
                             color: white,

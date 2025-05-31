@@ -31,7 +31,7 @@ class SellerView extends StackedView<SellerViewModel> {
             verticalSpaceSmall,
             Expanded(
               child: DefaultTabController(
-                length: 3,
+                length: 4,
                 child: Column(
                   children: [
                     Container(
@@ -57,7 +57,8 @@ class SellerView extends StackedView<SellerViewModel> {
                       child: TabBarView(
                         children: [
                           Tab0(viewModel, context),
-                          Tab1(viewModel, context),
+                          Tab1(viewModel, context, 'b'),
+                          Tab1(viewModel, context, 'a'),
                           Tab2(),
                         ],
                       ),
@@ -197,7 +198,7 @@ class SellerView extends StackedView<SellerViewModel> {
     );
   }
 
-  Widget Tab1(SellerViewModel viewModel, BuildContext context) {
+  Widget Tab1(SellerViewModel viewModel, BuildContext context, String type) {
     return FutureBuilder(
       future: ApiHelper.getservice(),
       builder: (BuildContext context, AsyncSnapshot snapshot) {
@@ -206,7 +207,7 @@ class SellerView extends StackedView<SellerViewModel> {
             itemCount: snapshot.data.length,
             itemBuilder: (BuildContext context, int index) {
               if (snapshot.data[index]['number']['status'] == "true") {
-                return listdata(context, snapshot, index, viewModel);
+                return listdata(context, snapshot, index, viewModel, type);
               } else {
                 return const SizedBox.shrink();
               }
@@ -264,8 +265,8 @@ class SellerView extends StackedView<SellerViewModel> {
   }
 
   Widget listdata(BuildContext context, AsyncSnapshot snapshot, int index,
-      SellerViewModel viewModel) {
-    return 'b' == snapshot.data[index]['number']['type']
+      SellerViewModel viewModel, String type) {
+    return type == snapshot.data[index]['number']['type']
         ? Container(
             width: screenWidth(context),
             padding: const EdgeInsetsDirectional.all(10),

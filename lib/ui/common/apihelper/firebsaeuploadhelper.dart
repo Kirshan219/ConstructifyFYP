@@ -37,7 +37,7 @@ class FirebaseHelper {
       String recipientToken, String title, String body) async {
     try {
       final jsonCredentials =
-      await rootBundle.loadString('assets/constructify.json');
+          await rootBundle.loadString('assets/constructify.json');
       final creds = auth.ServiceAccountCredentials.fromJson(jsonCredentials);
       final client = await auth.clientViaServiceAccount(
         creds,

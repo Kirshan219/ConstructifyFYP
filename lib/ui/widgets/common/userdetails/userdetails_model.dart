@@ -1,5 +1,6 @@
 import 'package:constructify/ui/views/auth/login/login_view.dart';
 import 'package:constructify/ui/views/chatcommon/allchat/allchat_view.dart';
+import 'package:constructify/ui/views/wishlist/wishlist_view.dart';
 import 'package:constructify/ui/widgets/common/orders/orders.dart';
 import 'package:stacked/stacked.dart';
 import 'package:stacked_services/stacked_services.dart';
@@ -29,8 +30,17 @@ class UserdetailsModel extends BaseViewModel {
         routeName: Routes.allchatView, transitionStyle: Transition.rightToLeft);
   }
 
+  void wishlist() {
+    _navigationService.navigateWithTransition(const WishlistView(),
+        routeName: Routes.wishlistView, transitionStyle: Transition.rightToLeft);
+  }
+
   void allorders() {
-    _navigationService.navigateWithTransition(Orders(servant: false,),
-        routeName: Routes.allchatView, transitionStyle: Transition.rightToLeft);
+    _navigationService.navigateWithTransition(
+        Orders(
+          servant: false,
+        ),
+        routeName: Routes.allchatView,
+        transitionStyle: Transition.rightToLeft);
   }
 }

@@ -2,6 +2,7 @@ import 'package:animated_rating_stars/animated_rating_stars.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:constructify/ui/widgets/common/booking/booking.dart';
 import 'package:flutter/material.dart';
+import 'package:googleapis/apigeeregistry/v1.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:outline_search_bar/outline_search_bar.dart';
 import 'package:stacked/stacked.dart';
@@ -43,8 +44,8 @@ class UserView extends StackedView<UserViewModel> {
           },
         ),
         verticalSpaceSmall,
-        btn("Broad cast", "assets/broadcast.png", context),
-        // btn("Auction", "assets/auction.png"),
+        btn("Broad cast", "assets/broadcast.png", context, "b"),
+        btn("Auction", "assets/auction.png", context, "a"),
         verticalSpaceSmall,
         Row(
           children: [
@@ -177,25 +178,68 @@ class UserView extends StackedView<UserViewModel> {
                           const Icon(Icons.error),
                     ),
                     horizontalSpaceSmall,
-                    Column(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        text_helper(
-                          data: snapshot.data[index]['user'][0]['name'],
-                          size: fontSize14,
-                          fontWeight: FontWeight.bold,
-                        ),
-                        text_helper(
-                          data: snapshot.data[index]['user'][0]['number'],
-                          size: fontSize10,
-                        ),
-                        text_helper(
-                          data: snapshot.data[index]['user'][0]['email'],
-                          size: fontSize10,
-                        ),
-                      ],
-                    )
+                    Expanded(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          text_helper(
+                            data: snapshot.data[index]['user'][0]['name'],
+                            size: fontSize14,
+                            fontWeight: FontWeight.bold,
+                          ),
+                          text_helper(
+                            data: snapshot.data[index]['user'][0]['number'],
+                            size: fontSize10,
+                          ),
+                          text_helper(
+                            data: snapshot.data[index]['user'][0]['email'],
+                            size: fontSize10,
+                          ),
+                        ],
+                      ),
+                    ),
+                    horizontalSpaceSmall,
+                    FutureBuilder(
+                      future: ApiHelper.allwishlistbyuid(
+                          viewModel.sharedpref.readString("email")),
+                      builder: (BuildContext context, AsyncSnapshot snapshot2) {
+                        if (snapshot2.hasData) {
+                          bool check = false;
+                          Map d = {};
+                          snapshot2.data.forEach((element) {
+                            check = element['sid'] ==
+                                snapshot.data[index]['number']['_id'];
+                            d = element;
+                            return;
+                          });
+                          return InkWell(
+                              onTap: () {
+                                if (check) {
+                                  ApiHelper.deletewishlist(d['_id'], context);
+                                } else {
+                                  ApiHelper.registerwishlist(
+                                      viewModel.sharedpref.readString("email"),
+                                      snapshot.data[index]['number']['_id'],
+                                      context);
+                                }
+                                viewModel.notifyListeners();
+                              },
+                              child: Icon(
+                                  !check
+                                      ? Icons.bookmark_add_outlined
+                                      : Icons.bookmark,
+                                  color: Colors.orange));
+                        } else if (snapshot.hasError) {
+                          return const Icon(
+                            Icons.error,
+                          );
+                        } else {
+                          return displaysimpleprogress(context);
+                        }
+                      },
+                    ),
+                    horizontalSpaceSmall
                   ],
                 ),
                 verticalSpaceSmall,
@@ -438,9 +482,9 @@ class UserView extends StackedView<UserViewModel> {
         });
   }
 
-  Widget btn(String text, String img, BuildContext context) {
+  Widget btn(String text, String img, BuildContext context, String type) {
     return InkWell(
-      onTap: () => addservice(context, {}),
+      onTap: () => addservice(context, {}, type),
       child: Container(
         width: screenWidth(context),
         padding: const EdgeInsets.all(10),
@@ -477,14 +521,14 @@ class UserView extends StackedView<UserViewModel> {
     );
   }
 
-  void addservice(BuildContext context, Map data) {
+  void addservice(BuildContext context, Map data, String type) {
     showModalBottomSheet(
         context: context,
         isScrollControlled: true,
         builder: (context) {
           return Addservice(
             data: data,
-            type: "b",
+            type: type,
           );
         });
   }

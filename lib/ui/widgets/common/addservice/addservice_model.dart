@@ -56,7 +56,9 @@ class AddserviceModel extends BaseViewModel {
               ? "BroadCast"
               : type == "p"
                   ? "Service"
-                  : "Product",
+                  : type == "a"
+                      ? "Auction"
+                      : "Product",
           title.text);
       if (check) {
         hideprogress(context);

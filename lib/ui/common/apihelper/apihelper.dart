@@ -38,6 +38,11 @@ const allbookinglink = "${url}allbooking";
 const bookingupdatestatuslink = "${url}bookingupdatestatus";
 const bookingupdateisstatuslink = "${url}bookingupdateisstatus";
 
+// wishlist
+const registerwishlistlink = "${url}registerwishlist";
+const allwishlistbyuidlink = "${url}allwishlistbyuid";
+const deletewishlistlink = "${url}deletewishlist";
+
 // rating
 const registerratinglink = "${url}registerrating";
 const allratingbydidlink = "${url}allratingbydid";
@@ -176,6 +181,49 @@ class ApiHelper {
     }
   }
 
+  // wishlist
+  static Future<bool> registerwishlist(
+      String uid, String sid, BuildContext context) async {
+    try {
+      var response = await http.post(Uri.parse(registerwishlistlink),
+          headers: {"Content-Type": "application/json"},
+          body: jsonEncode({
+            "uid": uid,
+            "sid": sid,
+          }));
+      var data = jsonDecode(utf8.decode(response.bodyBytes));
+      show_snackbar(context, data['message']);
+      return data['status'] as bool;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  static Future<List> allwishlistbyuid(String uid) async {
+    try {
+      var response = await http.post(Uri.parse(allwishlistbyuidlink),
+          headers: {"Content-Type": "application/json"},
+          body: jsonEncode({'uid': uid}));
+      return jsonDecode(utf8.decode(response.bodyBytes))['data'] as List;
+    } catch (e) {
+      return [];
+    }
+  }
+
+  static Future<bool> deletewishlist(String id, BuildContext context) async {
+    try {
+      var response = await http.post(Uri.parse(deletewishlistlink),
+          headers: {"Content-Type": "application/json"},
+          body: jsonEncode({
+            "id": id,
+          }));
+      var data = jsonDecode(utf8.decode(response.bodyBytes));
+      show_snackbar(context, data['sucess']);
+      return data['status'] as bool;
+    } catch (e) {
+      return false;
+    }
+  }
 
   // services
   static Future<bool> registerservice(String number, String title, String des,
