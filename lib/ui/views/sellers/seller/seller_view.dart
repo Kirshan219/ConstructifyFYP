@@ -31,7 +31,7 @@ class SellerView extends StackedView<SellerViewModel> {
             verticalSpaceSmall,
             Expanded(
               child: DefaultTabController(
-                length: 4,
+                length: 3,
                 child: Column(
                   children: [
                     Container(
@@ -58,7 +58,7 @@ class SellerView extends StackedView<SellerViewModel> {
                         children: [
                           Tab0(viewModel, context),
                           Tab1(viewModel, context, 'b'),
-                          Tab1(viewModel, context, 'a'),
+                          // Tab1(viewModel, context, 'a'),
                           Tab2(),
                         ],
                       ),
@@ -76,6 +76,14 @@ class SellerView extends StackedView<SellerViewModel> {
               onPressed: () => addservice(context, {}, "p"),
               child: const Icon(
                 Icons.miscellaneous_services_outlined,
+                size: 30,
+              ),
+            ),
+            verticalSpaceSmall,
+            FloatingActionButton(
+              onPressed: () => addservice(context, {}, "a"),
+              child: const Icon(
+                Icons.ac_unit,
                 size: 30,
               ),
             ),
@@ -145,7 +153,9 @@ class SellerView extends StackedView<SellerViewModel> {
                                 text_helper(
                                     data: snapshot.data[index]['type'] == "p"
                                         ? "Product"
-                                        : "Service",
+                                        : snapshot.data[index]['type'] == "a"
+                                            ? "Auction"
+                                            : "Service",
                                     size: fontSize10),
                                 text_helper(
                                     data: snapshot.data[index]['title']

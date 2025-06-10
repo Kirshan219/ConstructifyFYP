@@ -134,10 +134,10 @@ class Addservice extends StackedView<AddserviceModel> {
                                 : type == "p"
                                     ? "Add Product"
                                     : type == "b"
-                                        ? type == "a"
-                                            ? "Auction"
-                                            : "Bordcast"
-                                        : "Add Service",
+                                        ? "Bordcast"
+                                        : type == "a"
+                                            ? "Add Auction"
+                                            : "Add Service",
                             fontWeight: FontWeight.bold,
                             color: white,
                             size: fontSize14))

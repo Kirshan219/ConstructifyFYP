@@ -45,12 +45,13 @@ class UserView extends StackedView<UserViewModel> {
         ),
         verticalSpaceSmall,
         btn("Broad cast", "assets/broadcast.png", context, "b"),
-        btn("Auction", "assets/auction.png", context, "a"),
+        // btn("Auction", "assets/auction.png", context, "a"),
         verticalSpaceSmall,
         Row(
           children: [
             cat(context, viewModel, "Services"),
             cat(context, viewModel, "Product"),
+            cat(context, viewModel, "Auction"),
           ],
         ),
         verticalSpaceSmall,
@@ -101,7 +102,11 @@ class UserView extends StackedView<UserViewModel> {
   Widget cat(BuildContext context, UserViewModel viewModel, String title) {
     return InkWell(
       onTap: () {
-        viewModel.type = title == "Services" ? "s" : "p";
+        viewModel.type = title == "Services"
+            ? "s"
+            : title == "Auction"
+                ? "a"
+                : "p";
         viewModel.notifyListeners();
       },
       child: Container(
@@ -114,7 +119,12 @@ class UserView extends StackedView<UserViewModel> {
                   offset: const Offset(2, 2),
                   blurRadius: 2,
                   spreadRadius: 1,
-                  color: viewModel.type == (title == "Services" ? "s" : "p")
+                  color: viewModel.type ==
+                          (title == "Services"
+                              ? "s"
+                              : title == "Auction"
+                                  ? "a"
+                                  : "p")
                       ? red
                       : getColorWithOpacity(red, 0.1))
             ],
